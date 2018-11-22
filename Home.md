@@ -2,7 +2,7 @@ The current scope of the Adapter is to import data into DHIS2 Tracker by using F
 
 The import works on the basis of a domain specific business rule engine that decides about transformations of patient related medical data to questionnaire-like structures (DHIS2 Tracker Programs and their Program Stages). 
 
-![DHIS2 FHIR Adapter High Level Architecture](https://github.com/dhis2/dhis2-fhir-adapter/tree/master/docs/images/DHIS2_FHIR_Adapter_High_Level_Architecture.png) "DHIS2 FHIR Adapter High Level Architecture")
+![DHIS2 FHIR Adapter High Level Architecture](https://github.com/dhis2/dhis2-fhir-adapter/tree/master/docs/images/DHIS2_FHIR_Adapter_High_Level_Architecture.png "DHIS2 FHIR Adapter High Level Architecture")
 
 The image above shows the high level architecture of the DHIS2 FHIR Adapter. The image may contain more details than the current official version of the Adapter. Optional components and connections are shown with dashed lines.
 
