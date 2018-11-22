@@ -1,4 +1,4 @@
-The content of this page has been generated automatically. The original version of this page can be accessed on a running adapter with the following URL `http://localhost:8081/docs/api-guide.html`.
+The content of this page has been generated automatically. The original version of this page can be accessed on a running adapter with the following URL `http://localhost:8081/docs/api-guide.html` (assuming that the adapter has been installed in the root context of the web application container and the container accepts connections on port 8081 on localhost).
 
 Table of Contents
 
