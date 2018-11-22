@@ -1,4 +1,4 @@
-Rules and transformations may use Javascript API. The following Javascript contains the objects that are provided by the adapter itself (at the moment just objects that are required for the transformation to a tracked entity instance are listed, even if more is supported by the adapter currently). 
+Rules and transformations may use Javascript API. The following Javascript contains the objects that are provided by the adapter itself (at the moment just objects that are required for the transformation to a tracked entity instance are listed, even if more is supported by the adapter currently). The FHIR resources are exposed to Javascript by [HAPI FHIR 3.6.0](http://hapifhir.io/) objects. 
 
 The content of this page has been generated automatically. The original version of this page can be accessed on a running adapter with the following URL `http://localhost:8081/scripts/to-dhis2-all-mapping.js` (assuming that the adapter has been installed in the root context of the web application container and the container accepts connections on port 8081 on localhost).
 
