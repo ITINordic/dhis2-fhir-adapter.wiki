@@ -1,5 +1,28 @@
 Rules and transformations may use Javascript API. The following Javascript contains the objects that are provided by the adapter itself (at the moment just objects that are required for the transformation to a tracked entity instance are listed, even if more is supported by the adapter currently). The FHIR resources are exposed to Javascript by [HAPI FHIR 3.6.0](http://hapifhir.io/) objects. 
 
+The following script is used as default transformation script from FHIR Patient to DHIS 2 Tracked Entity Instance. The variable `output` has type `TrackedEntityInstance` (defined below). The variable `args` contain mandatory and optional arguments that are passed to the script. These can be defined by a script with default values and can be overridden for a specific use case (in this case for an executable script). 
+
+```javascript
+output.setOptionalValue(args['uniqueIdAttribute'], output.getIdentifier());
+output.setValue(args['lastNameAttribute'], humanNameUtils.getPrimaryName(input.name).family, context.getFhirRequest().getLastUpdated());
+output.setValue(args['firstNameAttribute'], humanNameUtils.getSingleGiven(humanNameUtils.getPrimaryName(input.name)), context.getFhirRequest().getLastUpdated());
+var birthDate = dateTimeUtils.getPreciseDate(input.birthDateElement);
+if ((birthDate != null) || args['resetDhisValue'])
+{
+  output.setOptionalValue(args['birthDateAttribute'], birthDate, context.getFhirRequest().getLastUpdated());
+}
+if ((input.gender != null) || args['resetDhisValue'])
+{
+  output.setOptionalValue(args['genderAttribute'], input.gender, context.getFhirRequest().getLastUpdated());
+}
+var addressText = addressUtils.getConstructedText(addressUtils.getPrimaryAddress(input.address));
+if ((addressText != null) || args['resetDhisValue'])
+{
+  output.setOptionalValue(args['addressTextAttribute'], addressText, context.getFhirRequest().getLastUpdated());
+}
+true
+```
+
 The content of this page has been generated automatically. The original version of this page can be accessed on a running adapter with the following URL `http://localhost:8081/scripts/to-dhis2-all-mapping.js` (assuming that the adapter has been installed in the root context of the web application container and the container accepts connections on port 8081 on localhost).
 
 ```javascript
