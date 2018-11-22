@@ -1,0 +1,3 @@
+The Adapter requires a PostgreSQL 10 database. When starting the Adapter, the schema will be initialized automatically )y integrated Flyway database migration). The ER diagram below contains all the database tables and their relationships. The tables and their columns contain comments.
+
+![Database ER Diagram](https://github.com/dhis2/dhis2-fhir-adapter/blob/master/docs/images/Database-ER-Diagram.png)
