@@ -1,4 +1,4 @@
-# DHIS2 FHIR Adapter API Guide for Administration and Mapping
+The content of this page has been generated automatically. The original version of this page can be accessed on a running adapter with the following URL `http://localhost:8081/docs/api-guide.html`.
 
 Table of Contents
 
