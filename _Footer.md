@@ -1,1 +1,1 @@
-Copyright (c) 2004-2018, University of Oslo. All rights reserved.
+Copyright (c) 2004-2019, University of Oslo. All rights reserved.
