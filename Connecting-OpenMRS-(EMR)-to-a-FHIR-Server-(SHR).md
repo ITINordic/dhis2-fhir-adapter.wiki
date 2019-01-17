@@ -1,9 +1,9 @@
-This page describes how to push data entered in OpenMRS (EMR = Electronic Medical Record System) to a FHIR Server (SHR = Shared Health Record System) by using the new OpenMRS Sync2 Module. This is just a simple approach that may be 
+This page describes how to push data entered in OpenMRS (EMR = Electronic Medical Record System) to a FHIR Server (SHR = Shared Health Record System) by using the new OpenMRS Sync2 Module. This is just a simple approach that may be used in simple cases.
 
 The OpenMRS Atomfeed Module notifies the OpenMRS Sync2 Module about created, updated and deleted data. The Sync2 Module can retrieve the changed data by OpenMRS REST requests or by OpenMRS FHIR requests from the OpenMRS system. After conflict handling the retrieved data is pushed to a configured client. The invocations that push FHIR data to a configured client may neither be FHIR compliant (e.g. use the correct content type), nor reference only existing FHIR resources, nor be able to transform the OpenMRS specific FHIR profile to a country specific FHIR profile that is expected on a SHR.
 
 # Sync2 to FHIR Server Adapter
-The following code snippet is used to receive the FHIR resources from OpenMRS (Sync2 Module), transform them and store them on a FHIR server. 
+The following code snippet is used to receive the FHIR resources from OpenMRS (Sync2 Module), transform them and store them on a FHIR server. This adapter can be seen as a simple mediator. The code uses a slightly modified OpenMRS FHIR profile to store the data.
 
 ```java
 @Controller
