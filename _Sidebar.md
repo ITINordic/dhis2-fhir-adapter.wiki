@@ -4,12 +4,12 @@
 - [Initial Setup](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Initial-Setup-(1.0))
 
 # Mappings
-- [Default FHIR Patient to DHIS 2 Tracked Entity Instance Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Default-FHIR-Patient-to-DHIS-2-Tracked-Entity-Instance-Mapping)
-- [FHIR Administrative Gender to DHIS 2 Code Set Code](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-Administrative-Gender-to-DHIS-2-Code-Set-Code)
+- [Default FHIR Patient to DHIS 2 Tracked Entity Instance Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Default-FHIR-Patient-to-DHIS-2-Tracked-Entity-Instance-Mapping-(1.0))
+- [FHIR Administrative Gender to DHIS 2 Code Set Code](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-Administrative-Gender-to-DHIS-2-Code-Set-Code-(1.0))
 
 # API
-- [API Guide for Administration and Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/DHIS2-FHIR-Adapter-API-Guide-for-Administration-and-Mapping)
-- [Javascript API for Rules and Transformations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations)
+- [API Guide for Administration and Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/DHIS2-FHIR-Adapter-API-Guide-for-Administration-and-Mapping-(1.0))
+- [Javascript API for Rules and Transformations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-(1.0))
 
 # Database
-- [Database Structure](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Database)
+- [Database Structure](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Database-(1.0))
