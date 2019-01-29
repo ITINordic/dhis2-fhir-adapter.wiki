@@ -69,6 +69,8 @@ For every FHIR Resource that is read or written by the Adapter from and to the F
 
 The subscriptions on the FHIR Server can be created manually. The following code snippet contains an example how to create such a subscription for FHIR Patient resources. The endpoint is the URL of the DHIS 2 FHIR Adapter plus two UUIDs. The first UUID (73cd99c5-0ca8-42ad-a53b-1891fccce08f in the example below) is the ID of the FHIR Server (created when creating the corresponding resource in the previous section) and the second UUID (667bfa41-867c-4796-86b6-eb9f9ed4dc94 in the example below) is the ID of the FHIR Server Resource (created when creating the corresponding resource above). The authorization header must be specified as defined in the previous section. This authenticates the FHIR Server on the DHIS 2 FHIR Adapter.
 
+If your FHIR Server does not support re-deliveries in case of a failed subscription notification (DHIS 2 FHIR Adapter cannot be reached or any dependent system component is unavailable), then it is recommended not to use subscriptions with payloads. If your FHIR Server is able to handle re-deliveries, then the subscription registration below that contains the payload field should be used.
+
 ```json
 curl -XPOST http://localhost:8080/fhir-server/baseDstu3/Subscription -i -H 'Content-Type: application/json' -d \
   '{
