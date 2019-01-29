@@ -1,7 +1,7 @@
 [Home](https://github.com/dhis2/dhis2-fhir-adapter/wiki)
 
-- [Version 1.0](#Version-1.0) (Stable)
-- [Version 1.1](#Version-1.1) (Development)
+- [Version 1.0](#Version-10) (Stable)
+- [Version 1.1](#Version-11) (Development)
 
 # Version 1.0
 ## Setup
