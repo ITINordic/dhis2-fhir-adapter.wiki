@@ -1,7 +1,7 @@
 [Home](https://github.com/dhis2/dhis2-fhir-adapter/wiki)
 
-- [Version 1.0](#Version-1.0) Stable
-- [Version 1.1](#Version-1.1) Development
+- [Version 1.0](#Version-1.0) (Stable)
+- [Version 1.1](#Version-1.1) (Development)
 
 # Version 1.0
 ## Setup
@@ -20,4 +20,4 @@
 
 # Version 1.1
 ## Step by Step Guides
-### [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
+- [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
