@@ -115,7 +115,7 @@ For every FHIR Resource that is retrieved from the FHIR Server and that contains
 }
 ```
 
-The example above references the system with the URI "http://example.sl/patients". This is used to extract the National Patient ID from the FHIR Resource Patient. The following snippet contains such an identifier part. The National Patient ID in this case is 32218.
+The example above references the system with the URI `http://example.sl/patients`. This is used to extract the National Patient ID from the FHIR Resource Patient. The following snippet contains such an identifier part. The National Patient ID in this case is 32218.
 
 ```json
 "identifier": [
