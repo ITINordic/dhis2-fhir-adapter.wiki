@@ -21,3 +21,4 @@
 # Version 1.1
 ## Step by Step Guides
 - [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
+- [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
