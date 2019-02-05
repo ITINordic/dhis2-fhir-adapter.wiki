@@ -27,6 +27,8 @@ The constants GENDER_MALE and GENDER_FEMALE exist by default and are used to map
 
 The following code snippet maps FHIR administrative gender (variable `input` is a FHIR Patient, variable `output` is a DHIS 2 Tracked Entity Instance) to a DHIS 2 Tracked Entity Attribute that has the code "PERSON_GENDER".
 
-    output.setValue(context.createReference('PERSON_GENDER', 'CODE'), input.gender);
+```javascript
+output.setValue(context.createReference('PERSON_GENDER', 'CODE'), input.gender);
+```
 
 When converting from FHIR to DHIS 2 a lot of conversions from FHIR specific data types (like administrative gender) to DHIS 2 are done automatically. 
