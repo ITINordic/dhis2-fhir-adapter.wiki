@@ -100,33 +100,33 @@ The following example assumes that DHIS 2 uses Sierra Leone demo database and th
 The following command line snippet can be used to create a FHIR patient. It contains the technical ID of the FHIR Organization that has been retrieved above.
 
 ```bash
-    $ curl -u admin:district -H 'Content-Type: application/fhir+json' 'http://localhost:8081/fhir/dstu3/Patient' -d '{
-    "resourceType": "Patient",
-    "identifier": [
-        {
-            "system": "http://www.dhis2.org/dhis2-fhir-adapter/systems/patient-identifier",
-            "value": "826371"
-        }
-    ],
-    "name": [
-        {
-            "family": "West",
-            "given": [
-                "Joe",
-                "Alan",
-                "Scott"
-            ]
-        }
-    ],
-    "gender": "male",
-    "birthDate": "2019-02-17",
-    "address": [
-        {
-            "text": "Water Road 675 / Apartment 62 / Freetown"
-        }
-    ],
-    "managingOrganization": {
-        "reference": "Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352"
-    }
+$ curl -u admin:district -H 'Content-Type: application/fhir+json' 'http://localhost:8081/fhir/dstu3/Patient' -d '{
+  "resourceType": "Patient",
+  "identifier": [
+      {
+          "system": "http://www.dhis2.org/dhis2-fhir-adapter/systems/patient-identifier",
+          "value": "826371"
+      }
+  ],
+  "name": [
+      {
+          "family": "West",
+          "given": [
+              "Joe",
+              "Alan",
+              "Scott"
+          ]
+      }
+  ],
+  "gender": "male",
+  "birthDate": "2019-02-17",
+  "address": [
+      {
+          "text": "Water Road 675 / Apartment 62 / Freetown"
+      }
+  ],
+  "managingOrganization": {
+      "reference": "Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352"
+  }
 }'
 ```
