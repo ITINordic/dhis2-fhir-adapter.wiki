@@ -1,0 +1,46 @@
+# Overview
+The adapter provides synchronous FHIR REST Interfaces. They offer in general the same features like the import and export of data, but they use technical IDs that are based on the technical IDs of DHIS 2 resources instead of the technical IDs of connected systems.
+
+# Setup
+In the default configuration file of the Adapter FHIR REST Interfaces for DSTU3 and R4 are enabled. 
+
+    dhis2.fhir-adapter:
+      # Specifies if the FHIR interfaces should be enabled.
+      fhir-rest-interfaces:
+        # Specifies if DSTU3 FHIR interfaces should be enabled.
+        dstu3-enabled: true
+        # Specifies if R4 FHIR interfaces should be enabled.
+        r4-enabled: true
+
+Without configuring the Adapter, FHIR Location and FHIR Organization resources can be accessed. After performing the initial setup with the setup user interface, also the FHIR Patient resource can be accessed.
+
+# FHIR REST Interface Endpoints
+The FHIR REST Interface endpoints are accessible below the following context relative URIs.
+
+| FHIR Version | Endpoint    |
+|--------------|-------------|
+| DSTU3        | /fhir/dstu3 |
+| R4           | /fhir/r4    |
+
+The FHIR REST Interfaces support DHIS 2 Basic and OAuth2 Authentication. The permissions of the corresponding DHIS 2 user is applied when performing any request on DHIS 2.
+
+# FHIR Identifiers
+The Adapter provides FHIR identifiers for FHIR Resources that are mapped to DHIS 2 Organization Units and DHIS 2 Tracked Entity Types. The following tables contains the system URIs that are used by these identifiers.
+
+| FHIR Resource         | System URI                                                                      |
+|-----------------------|---------------------------------------------------------------------------------| 
+| Condition             | `http://www.dhis2.org/dhis2-fhir-adapter/systems/condition-identifier`          | 
+| Diagnostic Report     | `http://www.dhis2.org/dhis2-fhir-adapter/systems/diagnostic-report-identifier`  | 
+| Encounter             | `http://www.dhis2.org/dhis2-fhir-adapter/systems/encounter-identifier`          | 
+| Immunization          | `http://www.dhis2.org/dhis2-fhir-adapter/systems/immunization-identifier`       | 
+| Location              | `http://www.dhis2.org/dhis2-fhir-adapter/systems/location-identifier`           | 
+| Medication Request    | `http://www.dhis2.org/dhis2-fhir-adapter/systems/medication-request-identifier` | 
+| Observation           | `http://www.dhis2.org/dhis2-fhir-adapter/systems/observation-identifier`        | 
+| Organization          | `http://www.dhis2.org/dhis2-fhir-adapter/systems/organization-identifier`       | 
+| Patient               | `http://www.dhis2.org/dhis2-fhir-adapter/systems/patient-identifier`            | 
+| Practitioner          | `http://www.dhis2.org/dhis2-fhir-adapter/systems/practitioner-identifier`       | 
+| Related Person        | `http://www.dhis2.org/dhis2-fhir-adapter/systems/related-person-identifier`     | 
+
+# Example
+The following example assumes that DHIS 2 uses Sierra Leone demo database and the DHIS 2 Tracked Entity Type named Person has been setup with all DHIS 2 Tracked Entity Attributes that are offered in the initial setup user interface of the Adapter for Sierra Leone demo database.
+
