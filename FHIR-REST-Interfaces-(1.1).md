@@ -47,7 +47,7 @@ The Adapter provides FHIR identifiers for FHIR Resources that are mapped to DHIS
 The following example assumes that DHIS 2 uses Sierra Leone demo database and the DHIS 2 Tracked Entity Type named Person has been setup with all DHIS 2 Tracked Entity Attributes that are offered in the initial setup user interface of the Adapter for Sierra Leone demo database.
 
 ```bash
-    $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
+$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
   
 {
   "resourceType": "Bundle",
