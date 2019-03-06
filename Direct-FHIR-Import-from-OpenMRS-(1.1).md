@@ -58,10 +58,10 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 ### Register Placeholder Identifier System for Organization
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/32fe0862-f0e2-458f-b17d-698a808f44ed -d '{
-  "name": "OpenMRS Location ID",
-  "code": "OPENMRS_Location_ID",
-  "systemUri": "OpenMRS Location ID",
-  "fhirDisplayName": "Locsation ID"
+  "name": "OpenMRS Organization ID",
+  "code": "OPENMRS_ORGANIZATION_ID",
+  "systemUri": "OpenMRS Organization ID",
+  "fhirDisplayName": "Organization ID"
 }'
 ```
 
@@ -69,9 +69,9 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/c20356ed-f0cd-4511-b500-fff567995eb9 -d '{
   "name": "OpenMRS Location ID",
-  "code": "OPENMRS_Location_ID",
+  "code": "OPENMRS_LOCATION_ID",
   "systemUri": "OpenMRS Location ID",
-  "fhirDisplayName": "Locsation ID"
+  "fhirDisplayName": "Location ID"
 }'
 ```
 
@@ -163,7 +163,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "LOCATION",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
   "system": "http://localhost:8081/api/systems/c20356ed-f0cd-4511-b500-fff567995eb9"
 }'
 ```
@@ -173,7 +173,7 @@ For patients that are imported from OpenMRS the national identifier will be pref
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "PATIENT",
   "codePrefix": "OMRS-",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
   "system": "http://localhost:8081/api/systems/92989ff0-44b9-4c43-ac02-4f7135a0a582"
 }'
 ```
@@ -251,6 +251,8 @@ First the following global property must be changed to the specified value. This
 
 The following configuration assumes that the OpenMRS instance is available on port 8090 of localhost and the Sync2 to DHIS2 FHIR Adapter can be reached on port 8081 on localhost. The push is performed any 30 seconds (as long as there is changed data to push).
 
+The FHIR client host address must end in the ID of the FHIR client resource that has been configured by the adapter.
+
 ```json
 {
   "general" : {
@@ -261,7 +263,7 @@ The following configuration assumes that the OpenMRS instance is available on po
     "persistFailureAudit" : true,
     "clients" : {
       "fhir" : {
-        "hostAddress" : "http://localhost:8081/remote-fhir-sync",
+        "hostAddress" : "http://localhost:8081/remote-fhir-sync/2fdefe73-7345-485f-b289-36ebcb1c5474",
         "login" : "openmrs",
         "password" : "openmrs_1"
       }
