@@ -131,7 +131,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 ### Create FHIR Client Systems
 FHIR organizations use a default value of `OU_278320`, which is the organization unit code of Connaught Hospital in Sierra Leone demo database. All data of the connected OpenMRS instance will be assigned with this configuration to this facility.
 ```bash
-curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
+curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "PATIENT",
   "defaultValue": "OU_278320",
   "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
@@ -139,7 +139,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://loca
 ```
 
 ```bash
-curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
+curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "LOCATION",
   "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
@@ -147,7 +147,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://loca
 
 For patients that are imported from OpenMRS the national identifier will be prefixed by `OMRS-`.
 ```bash
-curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
+curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "PATIENT",
   "codePrefix": "OMRS-",
   "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
