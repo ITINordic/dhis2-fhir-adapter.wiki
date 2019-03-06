@@ -44,13 +44,34 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 }'
 ```
 
-## Register OpenMRS Patient Identifier System
+## Register Identifier Systems
+### Register OpenMRS Patient Identifier System
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/92989ff0-44b9-4c43-ac02-4f7135a0a582 -d '{
   "name": "OpenMRS Patient ID",
   "code": "OPENMRS_PATIENT_ID",
   "systemUri": "OpenMRS ID",
   "fhirDisplayName": "Patient ID"
+}'
+```
+
+### Register Placeholder Identifier System for Organization
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/32fe0862-f0e2-458f-b17d-698a808f44ed -d '{
+  "name": "OpenMRS Location ID",
+  "code": "OPENMRS_Location_ID",
+  "systemUri": "OpenMRS Location ID",
+  "fhirDisplayName": "Locsation ID"
+}'
+```
+
+### Register Placeholder Identifier System for Location
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/c20356ed-f0cd-4511-b500-fff567995eb9 -d '{
+  "name": "OpenMRS Location ID",
+  "code": "OPENMRS_Location_ID",
+  "systemUri": "OpenMRS Location ID",
+  "fhirDisplayName": "Locsation ID"
 }'
 ```
 
@@ -132,16 +153,18 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 FHIR organizations use a default value of `OU_278320`, which is the organization unit code of Connaught Hospital in Sierra Leone demo database. All data of the connected OpenMRS instance will be assigned with this configuration to this facility.
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
-  "fhirResourceType": "PATIENT",
+  "fhirResourceType": "ORGANIZATION",
   "defaultValue": "OU_278320",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
+  "system": "http://localhost:8081/api/systems/32fe0862-f0e2-458f-b17d-698a808f44ed"
 }'
 ```
 
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "LOCATION",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
+  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
+  "system": "http://localhost:8081/api/systems/c20356ed-f0cd-4511-b500-fff567995eb9"
 }'
 ```
 
@@ -150,7 +173,8 @@ For patients that are imported from OpenMRS the national identifier will be pref
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "PATIENT",
   "codePrefix": "OMRS-",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
+  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474",
+  "system": "http://localhost:8081/api/systems/92989ff0-44b9-4c43-ac02-4f7135a0a582"
 }'
 ```
 
