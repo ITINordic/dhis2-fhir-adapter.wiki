@@ -32,6 +32,8 @@ dhis2.fhir-adapter:
   import-enabled: true
 ```
 
+**Important Note: ** Before doing this configuration the initial setup for the mapping of the FHIR Patient to the DHIS 2 Tracked Entity Type Person should have been completed.
+
 ## Setup of Enrichment
 The enrichment of the managing organization of FHIR Patient is done by a JavaScript, that needs to be configured. The following commands used predefined IDs when creating new configuration data.
 
