@@ -52,8 +52,8 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 
 ### Assign Script Source to Script
 ```bash
-curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptSources/4fdff9cb-431b-46e3-bfb3-b439e605f9ba -d '{
-  "sourceText": "var organizationSystem = utils.getResourceSystem('Organization');\nif ((organizationSystem != null) && (organizationSystem.getDefaultValue() != null))\n{\n  var organization = utils.createResource('Organization');\n  organization.addIdentifier().setSystem(organizationSystem.getSystem()).setValue(organizationSystem.getDefaultValue());\n  resource.setManagingOrganization(null);\n  resource.getManagingOrganization().setResource(organization);\n}\ntrue",
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptSources/4fdff9cb-431b-46e3-bfb3-b439e605f9ba -d $'{
+  "sourceText": "var organizationSystem = utils.getResourceSystem(\'Organization\');\\nif ((organizationSystem != null) && (organizationSystem.getDefaultValue() != null))\\n{\\n  var organization = utils.createResource(\'Organization\');\\n  organization.addIdentifier().setSystem(organizationSystem.getSystem()).setValue(organizationSystem.getDefaultValue());\\n  resource.setManagingOrganization(null);\\n  resource.getManagingOrganization().setResource(organization);\\n}\\ntrue",
   "sourceType": "JAVASCRIPT",
   "fhirVersions": [
     "DSTU3",
