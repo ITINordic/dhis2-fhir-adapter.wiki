@@ -41,7 +41,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "name": "OpenMRS: Transforms the Resource",
   "code": "OPENMRS_TRANSFORM",
   "script": "http://localhost:8081/api/scripts/b281aed3-a397-4731-b704-cff5ef8e194c"
-}
+}'
 ```
 
 ## Register OpenMRS Patient Identifier System
@@ -100,18 +100,22 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 }'
 ```
 
+The location will be enriched with the managing organization by the specified import transformation script.
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/fhirClientResources -d '{
   "fhirResourceType": "LOCATION",
   "description": "Subscription for all Locations.",
+  "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
   "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
 }'
 ```
 
+The patient will be enriched with the managing organization by the specified import transformation script.
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/fhirClientResources -d '{
   "fhirResourceType": "PATIENT",
   "description": "Subscription for all Patients.",
+  "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
   "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
 }'
 ```
