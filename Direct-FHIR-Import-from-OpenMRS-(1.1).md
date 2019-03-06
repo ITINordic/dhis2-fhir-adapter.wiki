@@ -4,6 +4,34 @@ OpenMRS can be connected to the Adapter as a FHIR client directly. On this page 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives a request from OpenMRS that indicates that a FHIR resource should be synchronized. This request causes that the DHIS2 FHIR Adapter retrieves the corresponding FHIR resource from OpenMRS and queues it for synchronization. It may be required to enrich (e.g. managing organization of Patient) the DHIS2 resource that is retrieved from OpenMRS.
 
+Import must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings.
+
+```yaml
+spring:
+  # Settings of the Artemis message queueing system. For a non-clustered
+  # installation the embedded client can be used where the data is stored
+  # on the local file system.
+  artemis:
+    # Settings for the embedded client, that can be used for a non-clustered
+    # installation.
+    embedded:
+      # Specifies of the embedded client should be enabled. If the adapter
+      # runs in a clustered environment the embedded client must not be enabled
+      # and host, port, username and password for the Artemis broker must be
+      # specified.
+      enabled: true
+
+management:
+  health:
+    jms:
+      # JMS health check can be enabled when Artemis queue is available.
+      enabled: false
+
+dhis2.fhir-adapter:
+  # Specifies if the automatic import of FHIR resources to DHIS2 is enabled.
+  import-enabled: true
+```
+
 ## Setup of Enrichment
 The enrichment of the managing organization of FHIR Patient is done by a JavaScript, that needs to be configured. The following commands used predefined IDs when creating new configuration data.
 
