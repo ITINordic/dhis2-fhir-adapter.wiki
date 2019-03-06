@@ -96,7 +96,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources -d '{
   "fhirResourceType": "ORGANIZATION",
   "description": "Subscription for all Organizations.",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
@@ -106,7 +106,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
   "fhirResourceType": "LOCATION",
   "description": "Subscription for all Locations.",
   "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
@@ -116,7 +116,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
   "fhirResourceType": "PATIENT",
   "description": "Subscription for all Patients.",
   "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
@@ -124,7 +124,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources -d '{
   "fhirResourceType": "OBSERVATION",
   "description": "Subscription for all Observations.",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
@@ -134,14 +134,14 @@ FHIR organizations use a default value of `OU_278320`, which is the organization
 curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
   "fhirResourceType": "PATIENT",
   "defaultValue": "OU_278320",
-  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
   "fhirResourceType": "LOCATION",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
@@ -150,7 +150,7 @@ For patients that are imported from OpenMRS the national identifier will be pref
 curl -XPOST -u admin:district -H 'Content-Type: application/json' -d http://localhost:8081/api/fhirClientSystems '{
   "fhirResourceType": "PATIENT",
   "codePrefix": "OMRS-",
-  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c547"
+  "fhirClient": "http://localhost:8081/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
 
