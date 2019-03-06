@@ -156,7 +156,7 @@ The location will be enriched with the managing organization by the specified im
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources -d '{
   "fhirResourceType": "LOCATION",
   "description": "Subscription for all Locations.",
-  "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
+  "impTransformScript": "http://localhost:8081/api/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
   "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
@@ -166,7 +166,7 @@ The patient will be enriched with the managing organization by the specified imp
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources -d '{
   "fhirResourceType": "PATIENT",
   "description": "Subscription for all Patients.",
-  "impTransformScript": "http://localhost:8081/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
+  "impTransformScript": "http://localhost:8081/api/executableScripts/ea9400a8-d1f0-4150-9d17-6f00fe9b86b7",
   "fhirClient": "http://localhost:8081/api/fhirClients/2fdefe73-7345-485f-b289-36ebcb1c5474"
 }'
 ```
