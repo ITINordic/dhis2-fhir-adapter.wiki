@@ -27,3 +27,6 @@
 ## Step by Step Guides
 - [Connect HAPI FHIR JPA Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-HAPI-FHIR-JPA-Server-(1.1))
 - [Direct FHIR Import from OpenMRS](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Direct-FHIR-Import-from-OpenMRS-(1.1))
+
+# Related Items
+- [Connecting OpenMRS to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connecting-OpenMRS-(EMR)-to-a-FHIR-Server)
