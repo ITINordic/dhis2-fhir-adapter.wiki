@@ -181,6 +181,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 
 ### Create FHIR Client Systems
 FHIR organizations use a default value of `OU_278320`, which is the organization unit code of Connaught Hospital in Sierra Leone demo database. All data of the connected OpenMRS instance will be assigned with this configuration to this facility.
+
 ```bash
 curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
   "fhirResourceType": "ORGANIZATION",
