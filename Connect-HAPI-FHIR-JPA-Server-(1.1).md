@@ -1,5 +1,5 @@
 # Overview
-HAPI FHIR JPA Server supports REST hook subscriptions with and without payloads. 
+HAPI FHIR JPA Server supports REST hook subscriptions with and without payloads. Either use [HAPI FHIR JPA Server Starter](https://github.com/hapifhir/hapi-fhir-jpaserver-starter) or for versions prior HAPI FHIR 3.6.0 also [HAPI FHIR JPA Server Example](http://hapifhir.io/doc_jpa.html).
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives a notification from the HAPI FHIR JPA Server that may include optionally the created or updated FHIR resource. If the created or updated FHIR resource is not included the Adapter may poll for created or updated FHIR resources of the notified FHIR resource type (optionally by a configurable filtered). 
