@@ -143,6 +143,8 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 # Setup of Jembi HEARTH FHIR Server
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. How to specify FHIR version DSTU3 is described https://github.com/jembi/hearth.
 
+**The FHIR Server must use the same time zone like the DHIS2 FHIR Adapter. Otherwise filtering based on last updated timestamp will not work.**
+
 ## Setup of FHIR Subscriptions
 For each FHIR client resource that has been configured on the Adapter a corresponding external job (e.g. UNIX cron job) that notifies the Adapter about possible created or updated FHIR resources must be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two notification URLs can be requested. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
 
