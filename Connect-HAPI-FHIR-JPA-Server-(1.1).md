@@ -67,7 +67,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 
 ## FHIR Client for FHIR Server
 ### Create FHIR Client
-The FHIR Endpoint contains the basic authentication of the FHIR Server. This example contains username `dhis2` and password `dhis2_1`. The adapter endpoint contains the authorization header that must be sent by the FHIR Server (specified header in FHIR Subscription).
+The FHIR Endpoint contains the basic authentication of the FHIR Server. This example contains username `dhis2` and password `dhis2_1`. The adapter endpoint contains the authorization header that must be sent by the FHIR Server (specified header in FHIR Subscription). If the FHIR Server uses FHIR version R4, the FHIR version below must be changed from DSTU3 to R4.
 
 The encoding of username and password to a basic authorization header can be done for example on the following web site (no security critical data should be entered there): https://www.blitter.se/utils/basic-authentication-header-generator/
 
@@ -142,4 +142,37 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 ```
 
 # Setup of HAPI FHIR JPA Server
+The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. 
 
+## FHIR Subscriptions
+For each FHIR client resource that has been configured on the Adapter a corresponding subscription on the FHIR Server can be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two subscriptions can be created on the FHIR Server. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
+
+```bash
+curl -XPOST http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Subscription -i -H 'Content-Type: application/json' -d \
+  '{
+    "resourceType": "Subscription",
+    "criteria": "Patient?",
+    "channel": {
+      "type": "rest-hook",
+      "endpoint": "http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/667bfa41-867c-4796-86b6-eb9f9ed4dc94",
+      "header": "Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs",
+      "payload": "application/fhir+json"
+    }, 
+    "status": "requested"
+  }'
+```
+
+```bash
+curl -XPOST http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Subscription -i -H 'Content-Type: application/json' -d \
+  '{
+    "resourceType": "Subscription",
+    "criteria": "Observation?",
+    "channel": {
+      "type": "rest-hook",
+      "endpoint": "http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/b32b4098-f8e1-426a-8dad-c5c4d8e0fab6",
+      "header": "Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs",
+      "payload": "application/fhir+json"
+    }, 
+    "status": "requested"
+  }'   
+```
