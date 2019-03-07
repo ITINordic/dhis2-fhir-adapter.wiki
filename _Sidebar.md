@@ -20,8 +20,10 @@
 
 # Version 1.1
 - [FHIR REST Interfaces](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-REST-Interfaces-(1.1))
-## Step by Step Guides
-- [Direct FHIR Import from OpenMRS](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Direct-FHIR-Import-from-OpenMRS-(1.1))
 - [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
 - [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
 - [Coding Systems](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Coding-Systems-(1.1))
+
+## Step by Step Guides
+- [Connect HAPI FHIR JPA Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-HAPI-FHIR-JPA-Server-(1.1))
+- [Direct FHIR Import from OpenMRS](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Direct-FHIR-Import-from-OpenMRS-(1.1))
