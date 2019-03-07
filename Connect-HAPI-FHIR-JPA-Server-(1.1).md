@@ -249,4 +249,4 @@ curl -XPOST -i -H "Content-Type: application/fhir+json" http://localhost:8082/ha
   }'
 ```
 
-After creating the two FHIR resources on the FHIR Server there should exist the DHIS 2 Tracked Entity that refers to the FHIR patient above.
+After creating the two FHIR resources on the FHIR Server, the DHIS 2 Tracked Entity that refers to the FHIR patient above should exist.
