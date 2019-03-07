@@ -144,14 +144,10 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. How to specify FHIR version DSTU3 is described https://github.com/jembi/hearth.
 
 ## Setup of FHIR Subscriptions
-For each FHIR client resource that has been configured on the Adapter a corresponding external job (e.g, UNIX cron job) that notifies the Adapter about possible created or updated FHIR resources must be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two notification URLs can be requested. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
+For each FHIR client resource that has been configured on the Adapter a corresponding external job (e.g. UNIX cron job) that notifies the Adapter about possible created or updated FHIR resources must be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two notification URLs can be requested. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
 
-```bash
-curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/667bfa41-867c-4796-86b6-eb9f9ed4dc94
-```
-```bash
-curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/b32b4098-f8e1-426a-8dad-c5c4d8e0fab6
-```
+- `curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/667bfa41-867c-4796-86b6-eb9f9ed4dc94`
+- `curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/b32b4098-f8e1-426a-8dad-c5c4d8e0fab6`
 
 ## Verification of Setup
 Create FHIR Organization for Connaught Hospital in Sierra Leone demo database.
