@@ -73,6 +73,8 @@ The FHIR Endpoint contains no authorization header for the FHIR Server. This can
 
 The encoding of username and password to a basic authorization header can be done for example on the following web site (no security critical data should be entered there): https://www.blitter.se/utils/basic-authentication-header-generator/
 
+It is important that JSON format is used to communicate with Jembi HEARTH FHIR Server and requests to the FHIR Server do not use any sorting. This can be specified when creating the FHIR client as show below.
+
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f -d '{
   "name": "FHIR Server",
