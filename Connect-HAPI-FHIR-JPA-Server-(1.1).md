@@ -184,6 +184,7 @@ Create FHIR Organization for Connaught Hospital in Sierra Leone demo database.
 curl -XPUT -i -H "Content-Type: application/fhir+json" http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Organization/cf510c0f-8b9e-4ba4-aa6f-82c777a1b0e2 -d \
   '{
     "resourceType": "Organization",
+    "id": "cf510c0f-8b9e-4ba4-aa6f-82c777a1b0e2",
     "identifier": [
       {
         "system": "http://example.sl/organizations",
