@@ -1,5 +1,5 @@
 # Overview
-For Jembi HEARTH FHIR Server subscriptions must be simulated. When polling the whole created or updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting (required for paging) nor retrieval of single elements is supported.
+For Jembi HEARTH FHIR Server subscriptions must be simulated. When polling the whole created or updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by timestamp (required for paging without gaps) nor retrieval of single elements is supported.
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
@@ -84,7 +84,9 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   },
   "fhirEndpoint": {
     "baseUrl": "http://localhost:3447/fhir",
-    "useRemote": true
+    "useRemote": true,
+    "useJsonFormat": true,
+    "sortSupported": true
   },
   "adapterEndpoint": {
     "baseUrl": "http://localhost:8081",
