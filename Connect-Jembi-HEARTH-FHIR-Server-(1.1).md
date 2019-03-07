@@ -90,7 +90,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
     "baseUrl": "http://localhost:3447/fhir",
     "useRemote": true,
     "useJsonFormat": true,
-    "sortSupported": true
+    "sortSupported": false
   },
   "adapterEndpoint": {
     "baseUrl": "http://localhost:8081",
