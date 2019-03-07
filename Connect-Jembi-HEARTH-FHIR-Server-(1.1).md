@@ -1,5 +1,7 @@
 # Overview
-For Jembi HEARTH FHIR Server subscriptions must be simulated. When polling the whole created or updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by timestamp (required for paging without gaps) nor retrieval of single elements is supported.
+Jembi HEARTH FHIR Server can be retrieved from https://github.com/jembi/hearth.
+
+For Jembi HEARTH FHIR Server subscriptions must be simulated. When polling the whole created and updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by last updated timestamp (required for paging without gaps) nor retrieval of single elements is supported.
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
@@ -136,8 +138,8 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 }'
 ```
 
-# Setup of HAPI FHIR JPA Server
-The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. 
+# Setup of Jembi HEARTH FHIR Server
+The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. How to specify FHIR version DSTU3 is described https://github.com/jembi/hearth.
 
 ## Setup of FHIR Subscriptions
 For each FHIR client resource that has been configured on the Adapter a corresponding subscription on the FHIR Server can be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two subscriptions can be created on the FHIR Server. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
@@ -174,7 +176,7 @@ curl -XPOST -i -H "Content-Type: application/fhir+json" http://localhost:3447/fh
     "identifier": [
       {
         "system": "http://example.sl/patients",
-        "value": "1383891882"
+        "value": "7383891882"
       }
     ],
     "name": [
