@@ -15,9 +15,6 @@
 - [API Guide for Administration and Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/DHIS2-FHIR-Adapter-API-Guide-for-Administration-and-Mapping-(1.0))
 - [Javascript API for Rules and Transformations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-(1.0))
 
-## Database
-- [Database Structure](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Database-(1.0))
-
 # Version 1.1
 - [Initial Setup](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Initial-Setup-(1.1))
 - [FHIR REST Interfaces](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-REST-Interfaces-(1.1))
