@@ -144,7 +144,7 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 # Setup of HAPI FHIR JPA Server
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter. 
 
-## FHIR Subscriptions
+## Setup of FHIR Subscriptions
 For each FHIR client resource that has been configured on the Adapter a corresponding subscription on the FHIR Server can be created. The last parts of the Adapter endpoint URL of the FHIR subscription must be the ID of the FHIR client followed by the ID of the FHIR client resource. Since the setup above contains two FHIR client resources, two subscriptions can be created on the FHIR Server. The headers must contain the authorization header that is defined in the corresponding FHIR client configuration of the Adapter.
 
 ```bash
@@ -175,4 +175,75 @@ curl -XPOST http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Subscrip
     }, 
     "status": "requested"
   }'   
+```
+
+## Verification of Setup
+
+Create FHIR Organization for Connaught Hospital in Sierra Leone demo database.
+```bash
+curl -XPOST -i -H "Content-Type: application/fhir+json" http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Organization/cf510c0f-8b9e-4ba4-aa6f-82c777a1b0e2 -d \
+  '{
+    "resourceType": "Organization",
+    "identifier": [
+      {
+        "system": "http://example.sl/organizations",
+        "value": "OU_278320"
+      }
+    ],
+    "name": "Connaught Hospital"
+  }'
+```
+
+Create a FHIR Patient that is managed by Connaught Hospital.
+```bash
+curl -XPOST -i -H "Content-Type: application/fhir+json" http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3/Patient -d \
+  '{
+    "resourceType": "Patient",
+    "identifier": [
+      {
+        "system": "http://example.sl/patients",
+        "value": "1383891882"
+      }
+    ],
+    "name": [
+      {
+        "family": "West",
+        "given": [
+          "Joe",
+          "Alan",
+          "Scott"
+        ]
+      }
+    ],
+    "gender": "male",
+    "birthDate": "2019-02-02",
+    "address": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/geolocation",
+            "extension": [
+              {
+                "url": "latitude",
+                "valueDecimal": 8.4665341
+              },
+              {
+                "url": "longitude",
+                "valueDecimal": -13.262743
+              }
+            ]
+          }
+        ],
+        "line": [
+          "Water Road 675",
+          "Apartment 62"
+        ],
+        "city": "Freetown",
+        "country": "Sierra Leone"
+      }
+    ],
+    "managingOrganization": {
+      "reference": "Organization/cf510c0f-8b9e-4ba4-aa6f-82c777a1b0e2"
+    }
+  }'
 ```
