@@ -22,6 +22,10 @@
 - [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
 - [Coding Systems](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Coding-Systems-(1.1))
 
+## API
+- [Javascript API for Rules and Transformations to DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-to-DHIS-2-(1.1))
+- [Javascript API for Rules and Transformations from DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-from-DHIS-2-(1.1))
+
 ## Step by Step Guides
 - [Connect HAPI FHIR JPA Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-HAPI-FHIR-JPA-Server-(1.1))
 - [Connect Jembi HEARTH FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-Jembi-HEARTH-FHIR-Server-(1.1))
