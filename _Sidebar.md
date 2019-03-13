@@ -23,6 +23,7 @@
 - [Coding Systems](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Coding-Systems-(1.1))
 
 ## API
+- [REST API for Administration and Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/REST-API-for-Administration-and-Mapping-(1.1))
 - [Javascript API for Rules and Transformations to DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-to-DHIS-2-(1.1))
 - [Javascript API for Rules and Transformations from DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-from-DHIS-2-(1.1))
 
