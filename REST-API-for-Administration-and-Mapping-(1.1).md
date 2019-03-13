@@ -140,9 +140,9 @@ Read resource sorted and paged response body
 {
   "_embedded" : {
     "codes" : [ {
-      "createdAt" : "2019-03-13T17:58:45.650Z",
+      "createdAt" : "2019-03-13T18:21:24.417Z",
       "lastUpdatedBy" : "2h2maqu827d",
-      "lastUpdatedAt" : "2019-03-13T17:58:45.650Z",
+      "lastUpdatedAt" : "2019-03-13T18:21:24.417Z",
       "name" : "MMR",
       "code" : "VACCINE_03",
       "mappedCode" : null,
@@ -160,9 +160,9 @@ Read resource sorted and paged response body
         }
       }
     }, {
-      "createdAt" : "2019-03-13T17:58:45.650Z",
+      "createdAt" : "2019-03-13T18:21:24.417Z",
       "lastUpdatedBy" : "2h2maqu827d",
-      "lastUpdatedAt" : "2019-03-13T17:58:45.650Z",
+      "lastUpdatedAt" : "2019-03-13T18:21:24.417Z",
       "name" : "M/R",
       "code" : "VACCINE_04",
       "mappedCode" : null,
@@ -180,23 +180,23 @@ Read resource sorted and paged response body
         }
       }
     }, {
-      "createdAt" : "2019-03-13T17:58:45.649Z",
+      "createdAt" : "2019-03-13T18:21:24.416Z",
       "lastUpdatedBy" : "2h2maqu827d",
-      "lastUpdatedAt" : "2019-03-13T17:58:45.649Z",
-      "name" : "DTaP",
-      "code" : "VACCINE_20",
+      "lastUpdatedAt" : "2019-03-13T18:21:24.416Z",
+      "name" : "DTaP, 5 pertussis antigens",
+      "code" : "VACCINE_106",
       "mappedCode" : null,
-      "description" : "diphtheria, tetanus toxoids and acellular pertussis vaccine",
+      "description" : "diphtheria, tetanus toxoids and acellular pertussis vaccine, 5 pertussis antigens",
       "enabled" : true,
       "_links" : {
         "self" : {
-          "href" : "http://localhost:8081/api/codes/f9462e8c-653b-4c6a-a502-8470a1ab2187"
+          "href" : "http://localhost:8081/api/codes/02422ddd-b606-4bb6-8d0f-cca090182b5d"
         },
         "code" : {
-          "href" : "http://localhost:8081/api/codes/f9462e8c-653b-4c6a-a502-8470a1ab2187"
+          "href" : "http://localhost:8081/api/codes/02422ddd-b606-4bb6-8d0f-cca090182b5d"
         },
         "codeCategory" : {
-          "href" : "http://localhost:8081/api/codes/f9462e8c-653b-4c6a-a502-8470a1ab2187/codeCategory"
+          "href" : "http://localhost:8081/api/codes/02422ddd-b606-4bb6-8d0f-cca090182b5d/codeCategory"
         }
       }
     } ]
@@ -251,9 +251,9 @@ Read resource filtered response body
 {
   "_embedded" : {
     "codes" : [ {
-      "createdAt" : "2019-03-13T17:58:45.649Z",
+      "createdAt" : "2019-03-13T18:21:24.416Z",
       "lastUpdatedBy" : "2h2maqu827d",
-      "lastUpdatedAt" : "2019-03-13T17:58:45.649Z",
+      "lastUpdatedAt" : "2019-03-13T18:21:24.416Z",
       "name" : "DTaP",
       "code" : "VACCINE_20",
       "mappedCode" : null,
@@ -333,9 +333,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.634Z",
+  "createdAt" : "2019-03-13T18:21:24.397Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.634Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.397Z",
   "name" : "Gender Male",
   "description" : null,
   "category" : "GENDER",
@@ -402,9 +402,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.628Z",
+  "createdAt" : "2019-03-13T18:21:24.391Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.628Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.391Z",
   "name" : "Organization Unit",
   "code" : "ORGANIZATION_UNIT",
   "description" : "Includes the mapping for organization units.",
@@ -472,9 +472,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.633Z",
+  "createdAt" : "2019-03-13T18:21:24.396Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.633Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.396Z",
   "name" : "Central Hospital Freetown",
   "code" : "OU_FT_CH",
   "mappedCode" : "OU_6125",
@@ -557,9 +557,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.650Z",
+  "createdAt" : "2019-03-13T18:21:24.418Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.650Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.418Z",
   "name" : "All DTP/DTaP",
   "code" : "ALL_DTP_DTAP",
   "description" : "All DTP/DTaP vaccines.",
@@ -567,22 +567,22 @@ Read resource response body
     "enabled" : true,
     "preferredExport" : false,
     "_links" : {
-      "code" : {
-        "href" : "http://localhost:8081/api/codes/f9462e8c-653b-4c6a-a502-8470a1ab2187"
-      },
       "codeSet" : {
         "href" : "http://localhost:8081/api/codeSets/bb66ee91-8e86-422c-bb00-5a90ac95a558"
+      },
+      "code" : {
+        "href" : "http://localhost:8081/api/codes/02422ddd-b606-4bb6-8d0f-cca090182b5d"
       }
     }
   }, {
     "enabled" : true,
     "preferredExport" : false,
     "_links" : {
-      "code" : {
-        "href" : "http://localhost:8081/api/codes/02422ddd-b606-4bb6-8d0f-cca090182b5d"
-      },
       "codeSet" : {
         "href" : "http://localhost:8081/api/codeSets/bb66ee91-8e86-422c-bb00-5a90ac95a558"
+      },
+      "code" : {
+        "href" : "http://localhost:8081/api/codes/f9462e8c-653b-4c6a-a502-8470a1ab2187"
       }
     }
   } ],
@@ -659,9 +659,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.645Z",
+  "createdAt" : "2019-03-13T18:21:24.413Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.645Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.413Z",
   "name" : "Sierra Leone Organization",
   "code" : "SYSTEM_SL_ORGANIZATION",
   "systemUri" : "http://example.sl/organizations",
@@ -735,9 +735,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.645Z",
+  "createdAt" : "2019-03-13T18:21:24.413Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.645Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.413Z",
   "systemCode" : "982737",
   "enabled" : true,
   "displayName" : "Organization 982737",
@@ -826,9 +826,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.634Z",
+  "createdAt" : "2019-03-13T18:21:24.398Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.634Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.398Z",
   "name" : "Transforms FHIR Immunization to option set data element",
   "description" : "Transforms FHIR Immunization to an option set data element.",
   "code" : "TRANSFORM_FHIR_IMMUNIZATION_OS",
@@ -847,11 +847,11 @@ Read resource response body
     "baseScript" : {
       "href" : "http://localhost:8081/api/scripts/f18acd12-bc85-4f79-935d-353904eadc0b/baseScript"
     },
-    "sources" : {
-      "href" : "http://localhost:8081/api/scripts/f18acd12-bc85-4f79-935d-353904eadc0b/sources"
-    },
     "arguments" : {
       "href" : "http://localhost:8081/api/scripts/f18acd12-bc85-4f79-935d-353904eadc0b/arguments"
+    },
+    "sources" : {
+      "href" : "http://localhost:8081/api/scripts/f18acd12-bc85-4f79-935d-353904eadc0b/sources"
     }
   }
 }
@@ -919,9 +919,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.644Z",
+  "createdAt" : "2019-03-13T18:21:24.410Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.644Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.410Z",
   "name" : "round",
   "dataType" : "BOOLEAN",
   "mandatory" : true,
@@ -993,9 +993,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.638Z",
+  "createdAt" : "2019-03-13T18:21:24.401Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.638Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.401Z",
   "sourceText" : "output.setIntegerOptionValue(args['dataElement'], immunizationUtils.getMaxDoseSequence(input), 1, false, args['optionValuePattern'], (input.hasPrimarySource()?!input.getPrimarySource():null))",
   "sourceType" : "JAVASCRIPT",
   "fhirVersions" : [ "DSTU3" ],
@@ -1081,9 +1081,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.640Z",
+  "createdAt" : "2019-03-13T18:21:24.405Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.640Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.405Z",
   "name" : "CP: OPV Dose",
   "code" : "CP_OPV_DOSE",
   "description" : "Transforms FHIR Immunization for OPV vaccines.",
@@ -1103,11 +1103,11 @@ Read resource response body
     "executableScript" : {
       "href" : "http://localhost:8081/api/executableScripts/1a2950cf-0842-4dd3-9453-284fb08789d3"
     },
-    "baseExecutableScript" : {
-      "href" : "http://localhost:8081/api/executableScripts/1a2950cf-0842-4dd3-9453-284fb08789d3/baseExecutableScript"
-    },
     "script" : {
       "href" : "http://localhost:8081/api/executableScripts/1a2950cf-0842-4dd3-9453-284fb08789d3/script"
+    },
+    "baseExecutableScript" : {
+      "href" : "http://localhost:8081/api/executableScripts/1a2950cf-0842-4dd3-9453-284fb08789d3/baseExecutableScript"
     }
   }
 }
@@ -1181,9 +1181,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.671Z",
+  "createdAt" : "2019-03-13T18:21:24.440Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.671Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.440Z",
   "name" : "Person",
   "description" : "Tracked entity for a patient.",
   "enabled" : true,
@@ -1294,9 +1294,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.671Z",
+  "createdAt" : "2019-03-13T18:21:24.441Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.671Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.441Z",
   "name" : "FHIR Patient to Person",
   "description" : null,
   "enabled" : true,
@@ -1319,38 +1319,38 @@ Read resource response body
     "trackedEntityRule" : {
       "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35"
     },
-    "orgUnitLookupScript" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/orgUnitLookupScript"
+    "trackedEntity" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/trackedEntity"
+    },
+    "applicableImpScript" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/applicableImpScript"
     },
     "transformExpScript" : {
       "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/transformExpScript"
     },
-    "expGeoTransformScript" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/expGeoTransformScript"
+    "teiLookupScript" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/teiLookupScript"
+    },
+    "orgUnitLookupScript" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/orgUnitLookupScript"
+    },
+    "applicableCodeSet" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/applicableCodeSet"
     },
     "expOuTransformScript" : {
       "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/expOuTransformScript"
     },
-    "teiLookupScript" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/teiLookupScript"
+    "transformImpScript" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/transformImpScript"
+    },
+    "expGeoTransformScript" : {
+      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/expGeoTransformScript"
     },
     "applicableExpScript" : {
       "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/applicableExpScript"
     },
     "locationLookupScript" : {
       "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/locationLookupScript"
-    },
-    "trackedEntity" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/trackedEntity"
-    },
-    "transformImpScript" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/transformImpScript"
-    },
-    "applicableImpScript" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/applicableImpScript"
-    },
-    "applicableCodeSet" : {
-      "href" : "http://localhost:8081/api/trackedEntityRules/5f9ebdc9-852e-4c83-87ca-795946aabc35/applicableCodeSet"
     }
   }
 }
@@ -1445,9 +1445,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.719Z",
+  "createdAt" : "2019-03-13T18:21:24.492Z",
   "lastUpdatedBy" : null,
-  "lastUpdatedAt" : "2019-03-13T17:58:45.719Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.492Z",
   "name" : "DHIS Organization Unit to FHIR Organization",
   "description" : null,
   "enabled" : true,
@@ -1473,23 +1473,23 @@ Read resource response body
     "managingOrgIdentifierLookupScript" : {
       "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/managingOrgIdentifierLookupScript"
     },
-    "identifierLookupScript" : {
-      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/identifierLookupScript"
-    },
     "transformImpScript" : {
       "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/transformImpScript"
+    },
+    "applicableExpScript" : {
+      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/applicableExpScript"
+    },
+    "identifierLookupScript" : {
+      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/identifierLookupScript"
     },
     "applicableCodeSet" : {
       "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/applicableCodeSet"
     },
-    "transformExpScript" : {
-      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/transformExpScript"
-    },
     "applicableImpScript" : {
       "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/applicableImpScript"
     },
-    "applicableExpScript" : {
-      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/applicableExpScript"
+    "transformExpScript" : {
+      "href" : "http://localhost:8081/api/organizationUnitRules/d0e1472a-05e6-47c9-b36b-ff1f06fec352/transformExpScript"
     }
   }
 }
@@ -1550,7 +1550,7 @@ $ curl 'http://localhost:8081/api/fhirResourceMappings' -i -u 'admin:district' -
 | --- | --- | --- | --- |
 | fhirResourceType | String | The unique FHIR resource type for which the definition is made. |  |
 | trackedEntityFhirResourceType | String | The FHIR resource type to which the DHIS tracked entity is mapped. |  |
-| deleteWhenAbsent | Boolean | Used for the export of data (not yet supported officially). |  |
+| deleteWhenAbsent | Boolean | Specifies if the FHIR resource should be deleted when the corresponding required DHIS 2 data elements are absent. |  |
 | impTeiLookupScript | String | Link to the executable script that returns the FHIR resource for the TEI that is assigned to the evaluated mapped FHIR resource. The return type of the script must be FHIR_RESOURCE. |  |
 | impEventOrgLookupScript | String | Link to the executable evaluation script that returns a reference to a DHIS2 organization unit of an event. The return type of the script must be ORG_UNIT_REF. |  |
 | impEventGeoLookupScript | String | Link to the executable evaluation script that returns a location (longitude and latitude) of an event. The returns type of the script must be LOCATION. |  |
@@ -1559,13 +1559,13 @@ $ curl 'http://localhost:8081/api/fhirResourceMappings' -i -u 'admin:district' -
 | impEnrollmentGeoLookupScript | String | Link to the executable evaluation script that returns a location (longitude and latitude) of an event. The returns type of the script must be LOCATION. |  |
 | impEnrollmentDateLookupScript | String | Link to the executable evaluation script that returns the event date. The return type of the script must be DATE_TIME. |  |
 | impEffectiveDateLookupScript | String | Link to the executable evaluation script that extract the effective date when the data has been collected. The return type of the script must be DATE_TIME. |  |
-| expAbsentTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expTeiTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expOrgUnitTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expGeoTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expStatusTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expDateTransformScript | String | Used for the export of data (not yet supported officially). |  |
-| expGroupTransformScript | String | Used for the export of data (not yet supported officially). |  |
+| expAbsentTransformScript | String | Link to the executable transformation script that sets in an existing exported FHIR resource a status that indicates that corresponding required DHIS 2 data elements are missing. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expTeiTransformScript | String | Link to the executable transformation script that sets the DHIS 2 tracked entity related FHIR resource in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expOrgUnitTransformScript | String | Link to the executable transformation script that sets the DHIS 2 organization unit related FHIR resource in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expGeoTransformScript | String | Link to the executable transformation script that sets the DHIS 2 GEO coordinate information in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expStatusTransformScript | String | Link to the executable transformation script that sets the DHIS 2 status (e.g. event status) in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expDateTransformScript | String | Link to the executable transformation script that sets the DHIS 2 effective date (e.g. event date) in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
+| expGroupTransformScript | String | Link to the executable transformation script that sets and collects DHIS 2 grouping information (e.g. FHIR encounter as DHIS 2 event) in the transformed FHIR resource. The return type must be BOOLEAN and indicates if the script was successful. |  |
 
 Read resource curl snippet
 
@@ -1577,9 +1577,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.682Z",
+  "createdAt" : "2019-03-13T18:21:24.450Z",
   "lastUpdatedBy" : "h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.682Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.450Z",
   "fhirResourceType" : "OBSERVATION",
   "trackedEntityFhirResourceType" : "PATIENT",
   "deleteWhenAbsent" : false,
@@ -1590,50 +1590,50 @@ Read resource response body
     "fhirResourceMapping" : {
       "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed"
     },
-    "impEffectiveDateLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEffectiveDateLookupScript"
-    },
-    "impEnrollmentGeoLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEnrollmentGeoLookupScript"
-    },
-    "expStatusTransformScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expStatusTransformScript"
-    },
-    "impEventOrgLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEventOrgLookupScript"
-    },
     "impEventGeoLookupScript" : {
       "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEventGeoLookupScript"
     },
-    "impEventDateLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEventDateLookupScript"
-    },
-    "impEnrollmentDateLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEnrollmentDateLookupScript"
-    },
-    "impTeiLookupScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impTeiLookupScript"
-    },
-    "expTeiTransformScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expTeiTransformScript"
-    },
-    "expGroupTransformScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expGroupTransformScript"
-    },
-    "expDateTransformScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expDateTransformScript"
+    "impEffectiveDateLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEffectiveDateLookupScript"
     },
     "expOrgUnitTransformScript" : {
       "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expOrgUnitTransformScript"
     },
-    "expGeoTransformScript" : {
-      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expGeoTransformScript"
+    "expTeiTransformScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expTeiTransformScript"
+    },
+    "impEventDateLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEventDateLookupScript"
     },
     "impEnrollmentOrgLookupScript" : {
       "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEnrollmentOrgLookupScript"
     },
+    "impEnrollmentDateLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEnrollmentDateLookupScript"
+    },
+    "impEnrollmentGeoLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEnrollmentGeoLookupScript"
+    },
     "expAbsentTransformScript" : {
       "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expAbsentTransformScript"
+    },
+    "impEventOrgLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impEventOrgLookupScript"
+    },
+    "expGroupTransformScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expGroupTransformScript"
+    },
+    "expStatusTransformScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expStatusTransformScript"
+    },
+    "expGeoTransformScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expGeoTransformScript"
+    },
+    "impTeiLookupScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/impTeiLookupScript"
+    },
+    "expDateTransformScript" : {
+      "href" : "http://localhost:8081/api/fhirResourceMappings/f1cbd84f-a3db-4aa7-a9f2-a5e547e60bed/expDateTransformScript"
     }
   }
 }
@@ -1648,7 +1648,7 @@ Read resource response body
 | lastUpdatedAt | String | The timestamp when the resource has been updated the last time. |
 | fhirResourceType | String | The unique FHIR resource type for which the definition is made. |
 | trackedEntityFhirResourceType | String | The FHIR resource type to which the DHIS tracked entity is mapped. |
-| deleteWhenAbsent | Boolean | Used for the export of data (not yet supported officially). |
+| deleteWhenAbsent | Boolean | Specifies if the FHIR resource should be deleted when the corresponding required DHIS 2 data elements are absent. |
 | _links | Object | Links to other resources |
 
 #### [Tracker Program](#-tracker-program)
@@ -1716,9 +1716,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.691Z",
+  "createdAt" : "2019-03-13T18:21:24.461Z",
   "lastUpdatedBy" : null,
-  "lastUpdatedAt" : "2019-03-13T17:58:45.691Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.461Z",
   "name" : "Child Programme",
   "description" : null,
   "programReference" : {
@@ -1740,20 +1740,20 @@ Read resource response body
     "trackerProgram" : {
       "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d"
     },
-    "creationScript" : {
-      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/creationScript"
-    },
     "trackedEntityRule" : {
       "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/trackedEntityRule"
     },
-    "afterScript" : {
-      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/afterScript"
+    "beforeScript" : {
+      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/beforeScript"
+    },
+    "creationScript" : {
+      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/creationScript"
     },
     "creationApplicableScript" : {
       "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/creationApplicableScript"
     },
-    "beforeScript" : {
-      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/beforeScript"
+    "afterScript" : {
+      "href" : "http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d/afterScript"
     }
   }
 }
@@ -1852,9 +1852,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.692Z",
+  "createdAt" : "2019-03-13T18:21:24.462Z",
   "lastUpdatedBy" : null,
-  "lastUpdatedAt" : "2019-03-13T17:58:45.692Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.462Z",
   "name" : "Birth",
   "description" : null,
   "programStageReference" : {
@@ -1880,20 +1880,20 @@ Read resource response body
     "trackerProgramStage" : {
       "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad"
     },
+    "afterScript" : {
+      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/afterScript"
+    },
     "creationApplicableScript" : {
       "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/creationApplicableScript"
-    },
-    "program" : {
-      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/program"
-    },
-    "creationScript" : {
-      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/creationScript"
     },
     "beforeScript" : {
       "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/beforeScript"
     },
-    "afterScript" : {
-      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/afterScript"
+    "creationScript" : {
+      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/creationScript"
+    },
+    "program" : {
+      "href" : "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad/program"
     }
   }
 }
@@ -2053,9 +2053,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.695Z",
+  "createdAt" : "2019-03-13T18:21:24.465Z",
   "lastUpdatedBy" : null,
-  "lastUpdatedAt" : "2019-03-13T17:58:45.695Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.465Z",
   "name" : "Child Programme: Infant Weight",
   "description" : null,
   "enabled" : true,
@@ -2071,9 +2071,9 @@ Read resource response body
   "containedAllowed" : false,
   "grouping" : false,
   "dhisDataReferences" : [ {
-    "createdAt" : "2019-03-13T17:58:45.696Z",
+    "createdAt" : "2019-03-13T18:21:24.466Z",
     "lastUpdatedBy" : null,
-    "lastUpdatedAt" : "2019-03-13T17:58:45.696Z",
+    "lastUpdatedAt" : "2019-03-13T18:21:24.466Z",
     "dataReference" : {
       "value" : "DE_2006099",
       "type" : "CODE"
@@ -2119,26 +2119,26 @@ Read resource response body
     "programStageRule" : {
       "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34"
     },
-    "applicableCodeSet" : {
-      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableCodeSet"
-    },
-    "applicableImpScript" : {
-      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableImpScript"
-    },
-    "expDeleteEvaluateScript" : {
-      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/expDeleteEvaluateScript"
-    },
-    "applicableExpScript" : {
-      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableExpScript"
+    "programStage" : {
+      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/programStage"
     },
     "transformExpScript" : {
       "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/transformExpScript"
     },
-    "programStage" : {
-      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/programStage"
+    "applicableExpScript" : {
+      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableExpScript"
+    },
+    "applicableImpScript" : {
+      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableImpScript"
+    },
+    "applicableCodeSet" : {
+      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/applicableCodeSet"
     },
     "transformImpScript" : {
       "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/transformImpScript"
+    },
+    "expDeleteEvaluateScript" : {
+      "href" : "http://localhost:8081/api/programStageRules/a6636c83-f236-48cd-bb2b-592147db9a34/expDeleteEvaluateScript"
     }
   }
 }
@@ -2283,9 +2283,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.646Z",
+  "createdAt" : "2019-03-13T18:21:24.414Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.646Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.414Z",
   "name" : "HAPI FHIR JPA Server",
   "code" : "DEFAULT_SUBSCRIPTION",
   "enabled" : true,
@@ -2324,11 +2324,11 @@ Read resource response body
     "fhirClient" : {
       "href" : "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f"
     },
-    "systems" : {
-      "href" : "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f/systems"
-    },
     "resources" : {
       "href" : "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f/resources"
+    },
+    "systems" : {
+      "href" : "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f/systems"
     }
   }
 }
@@ -2412,9 +2412,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.647Z",
+  "createdAt" : "2019-03-13T18:21:24.415Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.647Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.415Z",
   "fhirResourceType" : "PATIENT",
   "fhirCriteriaParameters" : "_format=json",
   "description" : "Subscription for all Patients.",
@@ -2428,11 +2428,11 @@ Read resource response body
     "fhirClientResource" : {
       "href" : "http://localhost:8081/api/fhirClientResources/667bfa41-867c-4796-86b6-eb9f9ed4dc94"
     },
-    "fhirClient" : {
-      "href" : "http://localhost:8081/api/fhirClientResources/667bfa41-867c-4796-86b6-eb9f9ed4dc94/fhirClient"
-    },
     "impTransformScript" : {
       "href" : "http://localhost:8081/api/fhirClientResources/667bfa41-867c-4796-86b6-eb9f9ed4dc94/impTransformScript"
+    },
+    "fhirClient" : {
+      "href" : "http://localhost:8081/api/fhirClientResources/667bfa41-867c-4796-86b6-eb9f9ed4dc94/fhirClient"
     }
   }
 }
@@ -2498,9 +2498,9 @@ Read resource response body
 
 ```
 {
-  "createdAt" : "2019-03-13T17:58:45.648Z",
+  "createdAt" : "2019-03-13T18:21:24.415Z",
   "lastUpdatedBy" : "2h2maqu827d",
-  "lastUpdatedAt" : "2019-03-13T17:58:45.648Z",
+  "lastUpdatedAt" : "2019-03-13T18:21:24.415Z",
   "fhirResourceType" : "ORGANIZATION",
   "codePrefix" : null,
   "defaultValue" : null,
@@ -2532,3 +2532,4 @@ Read resource response body
 | codePrefix | String | The prefix that should be added to the codes when mapping them to DHIS2. |
 | defaultValue | String | The default value that may be used when FHIR resource does not contain the corresponding value. |
 | _links | Object | Links to other resources |
+
