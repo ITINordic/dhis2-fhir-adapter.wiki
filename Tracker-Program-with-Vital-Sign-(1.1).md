@@ -17,7 +17,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "code" : "CHILD_PROGRAMME_CREATION_APPLICABLE",
   "scriptType" : "EVALUATE",
   "returnType" : "BOOLEAN",
-  "variables" : [ "TRACKED_ENTITY_INSTANCE", "DATE_TIME" ],
+  "variables" : [ "TRACKED_ENTITY_INSTANCE", "DATE_TIME" ]
 }'
 ```
 
@@ -45,7 +45,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 }'
 ```
 
-Creates the third script argument, which is the unit of the maximum age of the enrolled person.
+Create the third script argument, which is the unit of the maximum age of the enrolled person.
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptArgs/331db7c9-edd8-4ff5-9e77-40c391aa789e -d '{
   "name" : "ageUnit",
@@ -57,7 +57,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 }'
 ```
 
-Create the script source code for FHIR version DSTU3 and R4.
+Create the script source code for FHIR version DSTU3 and R4. The script uses the date time utilities that are provided by the Adapter and calculate if the birth date attribute of the tracked entity instance is younger than the specified age. The calculation is performed relative to the specified `dateTime`, which is the resulting date of the enrollment (calculated by a FHIR resource mapping script, that will be explained in a different section below).
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptSources/1f9dc84d-29a5-4460-9192-eb03cea156d9 -d $'{
   "sourceText" : "dateTimeUtils.isYoungerThan(dateTime, trackedEntityInstance.getValue(args[\'birthDateAttribute\']), args[\'age\'], args[\'ageUnit\'])",
@@ -77,16 +77,58 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 ```
 
 ### Tracker Program Initialization
+The Child Programme uses the birth date as the incident date. This must be filled from the tracked entity. 
 
+First the script and its arguments must be created. The script has one argument, which is the reference to the tracked entity attribute that contains the birth date of the person. The script could also reference the applicable script above as a base script in order to inherit this attribute and its default value from the other script.
 ```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scripts/60e83e18-5f66-40a1-9c9d-1d993e5ccdb3 -d '{
+  name" : "Child Programme Creation",
+  "description" : "Child programme creation.",
+  "code" : "CHILD_PROGRAMME_CREATION",
+  "scriptType" : "EVALUATE",
+  "returnType" : "BOOLEAN",
+  "outputType" : "DHIS_EVENT",
+  "variables" : [ "CONTEXT", "ENROLLMENT" ]
+}'
+```
+
+Create the first argument, which is a reference (can be by ID, CODE or NAME) of the tracked entity attribute that contains the birth date of the person.
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptArgs/363ed415-be4a-4311-a7bf-780a304d6f8c -d '{
+  "name" : "birthDateAttribute",
+  "dataType" : "TRACKED_ENTITY_ATTRIBUTE_REF",
+  "mandatory" : true,
+  "defaultValue" : "CODE:MMD_PER_DOB",
+  "description" : "The reference of the tracked entity attribute that contains the birth date of the Person.",
+  "script" : "http://localhost:8081/api/scripts/60e83e18-5f66-40a1-9c9d-1d993e5ccdb3"
+}'
+```
+
+Create the script source code for FHIR version DSTU3 and R4.
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptSources/1f9dc84d-29a5-4460-9192-eb03cea156d9 -d $'{
+  "sourceText" : "enrollment.setIncidentDate(trackedEntityInstance.getValue(args[\'birthDateAttribute\']))",
+  "sourceType" : "JAVASCRIPT",
+  "fhirVersions" : [ "DSTU3", "R4" ],
+  "script": "http://localhost:8081/api/scripts/60e83e18-5f66-40a1-9c9d-1d993e5ccdb3"
+}'
+```
+
+Create the executable script for the script above (arguments can be changed for an executable script).
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/executableScripts/6836cbd1-93ba-4ab8-a4cb-69348ad9d099 -d '{
+  "name" : "Child Programme Creation",
+  "code" : "CHILD_PROGRAMME_CREATION",
+  "description" : "Child programme creation.",
+  "script" : "http://localhost:8081/api/scripts/60e83e18-5f66-40a1-9c9d-1d993e5ccdb3"
+}'
 ```
 
 ### Tracker Program Definition
-
+The program definition below defines the Child Programme. Automatic enrollment is enabled and as enrollment date the incident date that is calculated by the creation script is used.
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/trackerPrograms/45e61665-754d-4861-891e-a2064fc0ae7d -d '{
   "name": "Child Programme",
-  "description": null,
   "programReference": {
     "value": "Child Programme",
      "type": "NAME"
