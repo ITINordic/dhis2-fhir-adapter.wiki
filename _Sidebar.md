@@ -32,6 +32,7 @@
 - [Connect Jembi HEARTH FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-Jembi-HEARTH-FHIR-Server-(1.1))
 - [Direct FHIR Import from OpenMRS](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Direct-FHIR-Import-from-OpenMRS-(1.1))
 - [Default FHIR Patient to DHIS 2 Tracked Entity Instance Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Default-FHIR-Patient-to-DHIS-2-Tracked-Entity-Instance-Mapping-(1.1))
+- [FHIR Administrative Gender to DHIS 2 Code Set Code](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-Administrative-Gender-to-DHIS-2-Code-Set-Code-(1.1))
 - [Create Tracker Program with Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Tracker-Program-with-Vital-Sign-(1.1))
 - [Add SNOMED CT Code for Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/SNOMED-CT-for-Vital-Sign-(1.1))
 
