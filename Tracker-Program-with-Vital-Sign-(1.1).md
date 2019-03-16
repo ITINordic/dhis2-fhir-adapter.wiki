@@ -193,13 +193,14 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 By default the standard script that transforms a FHIR Observation that contains a body weight to a data element value uses the unit kilogram to perform the transformations. Since the Child Programme uses grams, the executable script must override the the unit.
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c -d '{
-  "name" : "CP: Infant Weight",
-  "code" : "CP_BODY_WEIGHT",
+  "name" : "FHIR Body Weight Observation to Gram Data Element",
+  "code" : "FHIR_TO_GRAM_BODY_WEIGHT",
   "overrideArguments" : [ {
     "overrideValue" : "GRAM",
-    "enabled" : true
+    "enabled" : true,
+    "argument": "http://localhost:8081/api/scriptArgs/3d15bf81-343c-45bc-9c28-1e87a8da6fa5"
   } ],
-  "script": "http://localhost:8081/api/scripts/83a84bee-eadc-4c8a-b78f-8c8b9269883d"
+  "script": "http://localhost:8081/api/scripts/f1da6937-e2fe-47a4-b0f3-8bbff7818ee1"
 }'
 ```
 
@@ -235,7 +236,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "afterPeriodDays": 1,
   "programStage": "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad",
   "applicableCodeSet": "http://localhost:8081/api/codeSets/d37dfecb-ce88-4fa4-9a78-44ffe874c140",
-  "transformerImpScript": "http://localhost:8081/api/executableScripts/4a326b89-4961-4b69-8021-8d5285c2b0a7",
+  "transformerImpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c",
   "transformerExpScript": "http://localhost:8081/api/executableScripts/2918efbf-b8f9-48f9-921a-405996bd6831"
 }'
 ```
