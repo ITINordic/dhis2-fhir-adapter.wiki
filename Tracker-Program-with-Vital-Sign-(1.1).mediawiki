@@ -190,7 +190,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 
 ## Setup executable Scripts for Body Weight with Unit Grams
 By default the standard script that transforms a FHIR Observation that contains a body weight to a data element value uses the unit kilogram to perform the transformations. Since the Child Programme uses grams, the executable script must override the the unit.
-
+```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c -d '{
   "name" : "CP: Infant Weight",
   "code" : "CP_BODY_WEIGHT",
@@ -200,6 +200,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   } ],
   "script": "http://localhost:8081/api/scripts/83a84bee-eadc-4c8a-b78f-8c8b9269883d"
 }'
+```
 
 ## Setup of FHIR Resource to DHIS 2 Resource Mappings and Transformations
 The Child Programme uses the body weight of the child in two program stages. In the first program stage it is used as birth weight and in the second program stage it is used as infant weight. The corresponding FHIR resource for body weight is a vital sign FHIR Observation. Since it must be determined to which program stage FHIR Observation that contains a body weight belongs to, there must be a business rule that decides this. For the birth weight the body weight must be given at the day of the birth or at least one day afterwards (after period days is 1). For the infant weight the body weight must be given on the 6th day (start of program stage) or at least on the 7th day (after period days is 1, since it is calculated from the original start day of the program stage). If a body weight between the 2nd day or the 5th day or after the 7th is received, it must be used. When using the import of the FHIR Adapter, the FHIR Observation is simply filter out. When using the REST interfaces of the FHIR Adapter, an appropriate error message is returned (business rules of the server are violated in this case).
