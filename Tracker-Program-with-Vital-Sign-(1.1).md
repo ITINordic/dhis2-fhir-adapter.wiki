@@ -83,7 +83,7 @@ The Child Programme uses the birth date as the incident date. This must be fille
 First the script and its arguments must be created. The script has one argument, which is the reference to the tracked entity attribute that contains the birth date of the person. The script could also reference the applicable script above as a base script in order to inherit this attribute and its default value from the other script.
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scripts/60e83e18-5f66-40a1-9c9d-1d993e5ccdb3 -d '{
-  name" : "Child Programme Creation",
+  "name" : "Child Programme Creation",
   "description" : "Child programme creation.",
   "code" : "CHILD_PROGRAMME_CREATION",
   "scriptType" : "EVALUATE",
