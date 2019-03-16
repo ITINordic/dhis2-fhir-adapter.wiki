@@ -35,7 +35,7 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
   "code": {
     "coding": [
       {
-        "system": "SNOMED CT",
+        "system": "http://snomed.info/sct",
         "code": "27113001",
         "display": "Weight"
       }
