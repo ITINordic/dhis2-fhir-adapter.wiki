@@ -271,4 +271,93 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 }'
 ```
 
+# Verification
+In order to verify the configuration above, a child will be registered in Connaught Hospital of Sierra Leone demo database. After adding one FHIR Observation with the body weight on the day of the birth, the child must be enrolled automatically into the Children Programme and the first program stage instance must be active. After adding one FHIR Observation with the body weight on the 6th day of life, the second program stage instance must be active as well.
+
+Determine the technical ID of Connaught Hospital in Freetown. 
+```bash
+$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
+  
+{
+  "resourceType": "Bundle",
+  "id": "bbf4fa01-e944-4112-9f47-e78d7c7e9a4e",
+  "meta": {
+    "lastUpdated": "2019-03-04T12:40:23.806+01:00"
+  },
+  "type": "searchset",
+  "total": 1,
+  "link": [
+    {
+      "relation": "self",
+      "url": "http://localhost:8081/fhir/dstu3/Organization?_format=json&_pretty=true&identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320"
+    }
+  ],
+  "entry": [
+    {
+      "fullUrl": "http://localhost:8081/fhir/dstu3/Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
+        "meta": {
+          "lastUpdated": "2017-05-22T15:21:48.511+02:00"
+        },
+        "identifier": [
+          {
+            "system": "http://www.dhis2.org/dhis2-fhir-adapter/systems/organization-identifier",
+            "value": "OU_278320"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/organization-type",
+                "code": "prov"
+              }
+            ],
+            "text": "Facility"
+          }
+        ],
+        "name": "Connaught Hospital"
+      }
+    }
+  ]
+}
+```
+
+Create a new patient (the child). The returned technical ID of the Patient is required to create the FHIR Observations. The ID of the managing organisation of the patient must be replaced with the ID that is returned by the previous request.
+```bash
+curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
+  "resourceType": "Patient",
+  "identifier": [
+      {
+          "system": "http://www.dhis2.org/dhis2-fhir-adapter/systems/patient-identifier",
+          "value": "829971"
+      }
+  ],
+  "name": [
+      {
+          "family": "West",
+          "given": [
+              "Joe",
+              "Alan",
+              "Scott"
+          ]
+      }
+  ],
+  "gender": "male",
+  "birthDate": "2019-02-17",
+  "address": [
+      {
+          "text": "Water Road 675 / Apartment 62 / Freetown"
+      }
+  ],
+  "managingOrganization": {
+      "reference": "Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352"
+  }
+}'
+```
+
+
 
