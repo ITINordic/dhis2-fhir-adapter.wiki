@@ -227,7 +227,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
         "type": "CODE"
       },
       "scriptArgName": "dataElement",
-      "required": true,
+      "required": true
     }
   ],
   "enrollmentCreationEnabled": true,
@@ -261,7 +261,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
         "type": "CODE"
       },
       "scriptArgName": "dataElement",
-      "required": true,
+      "required": true
     }
   ],
   "enrollmentCreationEnabled": true,
