@@ -5,7 +5,7 @@ The Adapter has some LOINC® codes included in its standard configuration. Becau
 The system for SNOMED CT is included in the standard configuration of the Adapter and does not need to be added. Also the system independent code is included in the standard configuration of the Adapter.
 
 ```bash
-curl -XPUT -u admin:district -H "Content-Type: application/json" http://localhost:8081/api/systems/20f6d869-a767-461e-8c68-aa46a76ec5c4 -d '{                
+curl -XPUT -u admin:district -H "Content-Type: application/json" http://localhost:8081/api/systemCodes/0389a2de-3421-4163-aa65-3ddb91707b58 -d '{                
   "system": "http://localhost:8081/api/systems/20f6d869-a767-461e-8c68-aa46a76ec5c4",
   "code": "http://localhost:8081/api/codes/26bb2fe1-8c80-4f01-bfa2-ccca24ffabf7",
   "systemCode": "27113001",
