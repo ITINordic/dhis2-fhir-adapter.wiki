@@ -236,8 +236,8 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "afterPeriodDays": 1,
   "programStage": "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad",
   "applicableCodeSet": "http://localhost:8081/api/codeSets/d37dfecb-ce88-4fa4-9a78-44ffe874c140",
-  "transformerImpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c",
-  "transformerExpScript": "http://localhost:8081/api/executableScripts/2918efbf-b8f9-48f9-921a-405996bd6831"
+  "transformImpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c",
+  "transformExpScript": "http://localhost:8081/api/executableScripts/ddc7c612-aabb-4ec4-bd63-6d5220cf666f"
 }'
 ```
 
@@ -266,12 +266,13 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   ],
   "enrollmentCreationEnabled": true,
   "eventCreationEnabled": true,
+  "beforePeriodDayType": "ORIG_DUE_DATE",
   "afterPeriodDayType": "ORIG_DUE_DATE",
   "afterPeriodDays": 1,
   "programStage": "http://localhost:8081/api/trackerProgramStages/526b4e01-7747-47ef-a25d-f32ccd739e87",
   "applicableCodeSet": "http://localhost:8081/api/codeSets/d37dfecb-ce88-4fa4-9a78-44ffe874c140",
-  "transformerImpScript": "http://localhost:8081/api/executableScripts/0104ad19-ba82-48dc-bbd1-38dd5f0d8a2c",
-  "transformerExpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c"
+  "transformImpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c",
+  "transformExpScript": "http://localhost:8081/api/executableScripts/ddc7c612-aabb-4ec4-bd63-6d5220cf666f"
 }'
 ```
 
@@ -397,6 +398,44 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
     "unit": "kg",
     "system": "http://unitsofmeasure.org",
     "code": "kg"
+  }
+}'
+```
+
+Create the bod weight observation on the day of birth.
+```bash
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Observation -d '{
+  "resourceType": "Observation",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Weight"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/te-zfYZ21jxHma-5f9ebdc9852e4c8387ca795946aabc35"
+  },
+  "effectiveDateTime": "2019-02-23",
+  "valueQuantity": {
+    "value": 3200,
+    "unit": "g",
+    "system": "http://unitsofmeasure.org",
+    "code": "g"
   }
 }'
 ```
