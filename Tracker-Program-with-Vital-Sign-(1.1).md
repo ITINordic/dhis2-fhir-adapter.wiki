@@ -235,7 +235,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "programStage": "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad",
   "transformerImpScript": "http://localhost:8081/api/executableScripts/4a326b89-4961-4b69-8021-8d5285c2b0a7",
   "transformerExpScript": "http://localhost:8081/api/executableScripts/2918efbf-b8f9-48f9-921a-405996bd6831"
-}
+}'
 ```
 
 Create rule that uses the birth weight from body weight and link it to transformer scripts for body weight with unit grams.  For the transformation from DHIS 2 to FHIR the weight unit is not relevant (as long no specific FHIR profile must be fulfilled). The specified data element reference will be passed to the script. 
@@ -268,7 +268,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "programStage": "http://localhost:8081/api/trackerProgramStages/526b4e01-7747-47ef-a25d-f32ccd739e87",
   "transformerImpScript": "http://localhost:8081/api/executableScripts/0104ad19-ba82-48dc-bbd1-38dd5f0d8a2c",
   "transformerExpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c"
-}
+}'
 ```
 
 
