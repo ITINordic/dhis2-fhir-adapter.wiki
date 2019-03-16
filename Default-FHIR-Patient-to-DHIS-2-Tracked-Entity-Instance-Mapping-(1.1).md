@@ -2,8 +2,10 @@ The adapter has two pre-configured rules for the transformation of FHIR resource
 
 The two rules have the following unique names:
 
-FHIR Patient transformation: FHIR Patient to Person
-FHIR RelatedPerson transformation: FHIR Related Person to Person
+| Transformation | Rule Name |
+|----------------|-----------|
+| FHIR Patient transformation | FHIR Patient to Person |
+| FHIR RelatedPerson transformation | FHIR Related Person to Person |
 
 The rule configuration for the transformation of FHIR Patient can be retrieved by executing the following command:
 
