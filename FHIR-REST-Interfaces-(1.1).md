@@ -100,7 +100,7 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
 The following command line snippet can be used to create a FHIR patient. It contains the technical ID of the FHIR Organization that has been retrieved above.
 
 ```bash
-$ curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
+curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
   "resourceType": "Patient",
   "identifier": [
       {
