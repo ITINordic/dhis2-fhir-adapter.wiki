@@ -332,12 +332,12 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
 
 Create a new patient (the child). The returned technical ID of the Patient is required to create the FHIR Observations. The ID of the managing organisation of the patient must be replaced with the ID that is returned by the previous request.
 ```bash
-curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
   "resourceType": "Patient",
   "identifier": [
       {
           "system": "http://www.dhis2.org/dhis2-fhir-adapter/systems/patient-identifier",
-          "value": "829971"
+          "value": "827971"
       }
   ],
   "name": [
