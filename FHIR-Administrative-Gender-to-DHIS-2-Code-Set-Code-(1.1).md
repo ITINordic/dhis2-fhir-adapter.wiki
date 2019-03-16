@@ -1,7 +1,7 @@
 The FHIR Administrative Gender enumeration value can be converted automatically to a code that has been defined by a DHIS 2 Code Set. The mapped code that is defined in the configuration of the adapter is applied case insensitive. First the adapter checks if there is case sensitive match of the configured mapped code, afterwards a case insensitive match is made. The following command requests the constant values that are used as mapped codes:
 
 ```bash
-$ curl -u 'admin:district' http://localhost:8081/api/constants?category=GENDER
+$ curl -u 'admin:district' 'http://localhost:8081/api/constants?category=GENDER'
     
 {
   "_embedded" : {
