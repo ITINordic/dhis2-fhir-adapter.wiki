@@ -366,7 +366,6 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
 Create the bod weight observation on the day of birth.
 ```bash
 curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Observation -d '{
-{
   "resourceType": "Observation",
   "status": "final",
   "category": [
