@@ -363,5 +363,44 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
 }'
 ```
 
+Create the bod weight observation on the day of birth.
+```bash
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Observation -d '{
+{
+  "resourceType": "Observation",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Weight"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/te-zfYZ21jxHma-5f9ebdc9852e4c8387ca795946aabc35"
+  },
+  "effectiveDateTime": "2019-02-17",
+  "valueQuantity": {
+    "value": 3.010,
+    "unit": "kg",
+    "system": "http://unitsofmeasure.org",
+    "code": "kg"
+  }
+}'
+```
+
 
 
