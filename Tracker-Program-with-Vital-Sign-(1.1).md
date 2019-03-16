@@ -194,7 +194,7 @@ By default the standard script that transforms a FHIR Observation that contains 
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c -d '{
   "name" : "FHIR Body Weight Observation to Gram Data Element",
-  "code" : "FHIR_TO_GRAM_BODY_WEIGHT",
+  "code" : "TRANSFORM_FHIR_TO_GRAM_BODY_WEIGHT",
   "overrideArguments" : [ {
     "overrideValue" : "GRAM",
     "enabled" : true,
