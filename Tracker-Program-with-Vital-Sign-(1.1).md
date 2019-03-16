@@ -62,7 +62,8 @@ Create the script source code for FHIR version DSTU3 and R4. The script uses the
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/scriptSources/1f9dc84d-29a5-4460-9192-eb03cea156d9 -d $'{
   "sourceText" : "dateTimeUtils.isYoungerThan(dateTime, trackedEntityInstance.getValue(args[\'birthDateAttribute\']), args[\'age\'], args[\'ageUnit\'])",
   "sourceType" : "JAVASCRIPT",
-  "fhirVersions" : [ "DSTU3", "R4" ]
+  "fhirVersions" : [ "DSTU3", "R4" ],
+  "script" : "http://localhost:8081/api/scripts/3ddfc83e-0655-46db-8111-0a3370970125"
 }'
 ```
 
