@@ -205,7 +205,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
 ## Setup of FHIR Resource to DHIS 2 Resource Mappings and Transformations
 The Child Programme uses the body weight of the child in two program stages. In the first program stage it is used as birth weight and in the second program stage it is used as infant weight. The corresponding FHIR resource for body weight is a vital sign FHIR Observation. Since it must be determined to which program stage FHIR Observation that contains a body weight belongs to, there must be a business rule that decides this. For the birth weight the body weight must be given at the day of the birth or at least one day afterwards (after period days is 1). For the infant weight the body weight must be given on the 6th day (start of program stage) or at least on the 7th day (after period days is 1, since it is calculated from the original start day of the program stage). If a body weight between the 2nd day or the 5th day or after the 7th is received, it must be used. When using the import of the FHIR Adapter, the FHIR Observation is simply filter out. When using the REST interfaces of the FHIR Adapter, an appropriate error message is returned (business rules of the server are violated in this case).
 
-Create rule for birth program stage that uses the birth weight from body weight and link it to transformer scripts for body weight with unit grams. For the transformation from DHIS 2 to FHIR the weight unit is not relevant (as long no specific FHIR profile must be fulfilled). The specified data element reference will be passed to the script. 
+Create rule for birth program stage that uses the birth weight from body weight (linked applicable code set) and link it to transformer scripts for body weight with unit grams. For the transformation from DHIS 2 to FHIR the weight unit is not relevant (as long no specific FHIR profile must be fulfilled). The specified data element reference will be passed to the script. 
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/programStageRules/097d9ee0-bdb3-44ae-b961-3b4584bad1db -d '{
   "name": "Child Programme: Birth Weight from Body Weight",
@@ -233,6 +233,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "afterPeriodDayType": "ORIG_DUE_DATE",
   "afterPeriodDays": 1,
   "programStage": "http://localhost:8081/api/trackerProgramStages/4c074c85-be49-4b9d-8973-9e16b9615dad",
+  "applicableCodeSet": "http://localhost:8081/api/codeSets/d37dfecb-ce88-4fa4-9a78-44ffe874c140",
   "transformerImpScript": "http://localhost:8081/api/executableScripts/4a326b89-4961-4b69-8021-8d5285c2b0a7",
   "transformerExpScript": "http://localhost:8081/api/executableScripts/2918efbf-b8f9-48f9-921a-405996bd6831"
 }'
@@ -266,6 +267,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "afterPeriodDayType": "ORIG_DUE_DATE",
   "afterPeriodDays": 1,
   "programStage": "http://localhost:8081/api/trackerProgramStages/526b4e01-7747-47ef-a25d-f32ccd739e87",
+  "applicableCodeSet": "http://localhost:8081/api/codeSets/d37dfecb-ce88-4fa4-9a78-44ffe874c140",
   "transformerImpScript": "http://localhost:8081/api/executableScripts/0104ad19-ba82-48dc-bbd1-38dd5f0d8a2c",
   "transformerExpScript": "http://localhost:8081/api/executableScripts/06005c16-cbc8-4a50-abb0-7b16140c109c"
 }'
