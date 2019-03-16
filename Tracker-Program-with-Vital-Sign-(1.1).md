@@ -88,7 +88,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "code" : "CHILD_PROGRAMME_CREATION",
   "scriptType" : "EVALUATE",
   "returnType" : "BOOLEAN",
-  "outputType" : "DHIS_EVENT",
+  "inputType" : "DHIS_EVENT",
   "variables" : [ "CONTEXT", "ENROLLMENT" ]
 }'
 ```
