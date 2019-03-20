@@ -1,7 +1,7 @@
 # Overview
 Jembi HEARTH FHIR Server can be retrieved from https://github.com/jembi/hearth.
 
-For Jembi HEARTH FHIR Server subscriptions are simulated at the moment. When polling the whole created and updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by last updated timestamp (required for paging without gaps) nor retrieval of single elements is supported.
+For Jembi HEARTH FHIR Server subscriptions are simulated at the moment. When polling the whole created and updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by last updated timestamp (required for paging without gaps) nor retrieval of single elements is supported currently. 
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
@@ -150,6 +150,8 @@ For each FHIR client resource that has been configured on the Adapter a correspo
 
 - FHIR Patient: `curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/667bfa41-867c-4796-86b6-eb9f9ed4dc94`
 - FHIR Observation: `curl -XPOST -i -H 'Authorization: Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs' http://localhost:8081/remote-fhir-rest-hook/73cd99c5-0ca8-42ad-a53b-1891fccce08f/b32b4098-f8e1-426a-8dad-c5c4d8e0fab6`
+
+Such an operation could also be implemented as a hook in HEARTH.
 
 ## Verification of Setup
 Create FHIR Organization for Connaught Hospital in Sierra Leone demo database.
