@@ -21,6 +21,7 @@
 - [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
 - [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
 - [Coding Systems](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Coding-Systems-(1.1))
+- [Limitations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Limitations-(1.1))
 
 ## API
 - [REST API for Administration and Mapping](https://github.com/dhis2/dhis2-fhir-adapter/wiki/REST-API-for-Administration-and-Mapping-(1.1))
