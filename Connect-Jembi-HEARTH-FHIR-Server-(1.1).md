@@ -1,7 +1,7 @@
 # Overview
 Jembi HEARTH FHIR Server can be retrieved from https://github.com/jembi/hearth.
 
-For Jembi HEARTH FHIR Server subscriptions must be simulated. When polling the whole created and updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by last updated timestamp (required for paging without gaps) nor retrieval of single elements is supported.
+For Jembi HEARTH FHIR Server subscriptions are simulated at the moment. When polling the whole created and updated data for a specific time frame must be retrieved from the FHIR Server since neither sorting by last updated timestamp (required for paging without gaps) nor retrieval of single elements is supported.
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
