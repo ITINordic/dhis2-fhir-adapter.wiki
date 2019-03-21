@@ -19,10 +19,10 @@ Without configuring the Adapter, FHIR Location and FHIR Organization resources c
 # FHIR REST Interface Endpoints
 The FHIR REST Interface endpoints are accessible below the following context relative URIs.
 
-| FHIR Version | Endpoint    |
-|--------------|-------------|
-| DSTU3        | /fhir/dstu3 |
-| R4           | /fhir/r4    |
+| FHIR Version | Endpoint            |
+|--------------|---------------------|
+| DSTU3        | /fhir/dstu3/default |
+| R4           | /fhir/r4/default    |
 
 The FHIR REST Interfaces support DHIS 2 Basic and OAuth2 Authentication. The permissions of the corresponding DHIS 2 user is applied when performing any request on DHIS 2.
 
@@ -47,7 +47,7 @@ The Adapter provides FHIR identifiers for FHIR Resources that are mapped to DHIS
 The following example assumes that DHIS 2 uses Sierra Leone demo database and the DHIS 2 Tracked Entity Type named Person has been setup with all DHIS 2 Tracked Entity Attributes that are offered in the initial setup user interface of the Adapter for Sierra Leone demo database.
 
 ```bash
-$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
+$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/default/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
   
 {
   "resourceType": "Bundle",
@@ -60,12 +60,12 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
   "link": [
     {
       "relation": "self",
-      "url": "http://localhost:8081/fhir/dstu3/Organization?_format=json&_pretty=true&identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320"
+      "url": "http://localhost:8081/fhir/dstu3/default/Organization?_format=json&_pretty=true&identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320"
     }
   ],
   "entry": [
     {
-      "fullUrl": "http://localhost:8081/fhir/dstu3/Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
+      "fullUrl": "http://localhost:8081/fhir/dstu3/default/Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
       "resource": {
         "resourceType": "Organization",
         "id": "ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
@@ -100,7 +100,7 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
 The following command line snippet can be used to create a FHIR patient. It contains the technical ID of the FHIR Organization that has been retrieved above.
 
 ```bash
-curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
+curl -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/default/Patient -d '{
   "resourceType": "Patient",
   "identifier": [
       {

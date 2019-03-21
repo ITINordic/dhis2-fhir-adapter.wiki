@@ -281,7 +281,7 @@ In order to verify the configuration above, a child will be registered in Connau
 
 Determine the technical ID of Connaught Hospital in Freetown. 
 ```bash
-$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
+$ curl -u admin:district 'http://localhost:8081/fhir/dstu3/default/Organization?identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320&_format=json&_pretty=true'
   
 {
   "resourceType": "Bundle",
@@ -294,12 +294,12 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
   "link": [
     {
       "relation": "self",
-      "url": "http://localhost:8081/fhir/dstu3/Organization?_format=json&_pretty=true&identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320"
+      "url": "http://localhost:8081/fhir/dstu3/default/Organization?_format=json&_pretty=true&identifier=http%3A%2F%2Fwww.dhis2.org%2Fdhis2-fhir-adapter%2Fsystems%2Forganization-identifier%7COU_278320"
     }
   ],
   "entry": [
     {
-      "fullUrl": "http://localhost:8081/fhir/dstu3/Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
+      "fullUrl": "http://localhost:8081/fhir/dstu3/default/Organization/ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
       "resource": {
         "resourceType": "Organization",
         "id": "ou-ldXIdLNUNEn-d0e1472a05e647c9b36bff1f06fec352",
@@ -333,7 +333,7 @@ $ curl -u admin:district 'http://localhost:8081/fhir/dstu3/Organization?identifi
 
 Create a new patient (the child). The returned technical ID of the Patient is required to create the FHIR Observations. The ID of the managing organisation of the patient must be replaced with the ID that is returned by the previous request.
 ```bash
-curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Patient -d '{
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/default/Patient -d '{
   "resourceType": "Patient",
   "identifier": [
       {
@@ -366,7 +366,7 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
 
 Create the body weight observation on the day of birth.
 ```bash
-curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Observation -d '{
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/default/Observation -d '{
   "resourceType": "Observation",
   "status": "final",
   "category": [
@@ -404,7 +404,7 @@ curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http:/
 
 Create the body weight observation on the day of birth.
 ```bash
-curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/Observation -d '{
+curl -i -u admin:district -XPOST -H 'Content-Type: application/fhir+json' http://localhost:8081/fhir/dstu3/default/Observation -d '{
   "resourceType": "Observation",
   "status": "final",
   "category": [
