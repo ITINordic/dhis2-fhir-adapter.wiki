@@ -4,7 +4,8 @@ The FHIR Resource Mapping defines various settings to set common things that are
 
 * DHIS 2 Tracked Entity Instance
 * Organisation Unit
-* GEO Location and various dates (e.g. enrollment date or effective date)
+* GEO Location
+* Various Dates (e.g. enrollment date or effective date)
 
 A list of examples and their script assignments can be retrieved by executing the following shell command. These are defined for the Tracked Entity Type that is related FHIR Resource Patient.
 
