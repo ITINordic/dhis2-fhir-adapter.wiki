@@ -12,3 +12,5 @@ A list of examples and their script assignments can be retrieved by executing th
 ```bash
 curl -u 'admin:district' 'http://localhost:8081/api/fhirResourceMappings'
 ```
+
+The scripts that are reference by the FHIR Resource Mappings can be used an example for creating own FHIR Resource Mappings.
