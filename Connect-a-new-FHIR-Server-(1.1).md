@@ -63,7 +63,7 @@ For every FHIR Resource that is read or written by the Adapter from and to the F
   "description": "Subscription for all Patients.",
   "virtual": false,
   "expOnly": false,
-  "fhirServer": "https://demos.dhis2.org/fhir-adapter/api/fhirServers/73cd99c5-0ca8-42ad-a53b-1891fccce08f"  
+  "fhirClient": "https://demos.dhis2.org/fhir-adapter/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f"  
 }
 ```
 
@@ -113,7 +113,7 @@ For every FHIR Resource that is retrieved from the FHIR Server and that contains
   "fhirResourceType": "PATIENT",
   "codePrefix": null,
   "system": "https://demos.dhis2.org/fhir-adapter/api/systems/ff842c76-a529-4563-972d-216b887a3573",
-  "fhirServer": "https://demos.dhis2.org/fhir-adapter/api/fhirServers/73cd99c5-0ca8-42ad-a53b-1891fccce08f"
+  "fhirClient": "https://demos.dhis2.org/fhir-adapter/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f"
 }
 ```
 
