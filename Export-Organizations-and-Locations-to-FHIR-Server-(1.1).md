@@ -38,6 +38,21 @@ dhis2.fhir-adapter:
     r4-enabled: false
 ```
 
+In order to enable just the export of DHIS 2 Organisation Units, the following adjustment should be made. The resource types `TRACKED_ENTITY` and `PROGRAM_STAGE_EVENT` should be commented out.
+
+```
+dhis2.fhir-adapter:
+  sync:
+    processor:
+      enabled: true
+      request-rate-millis: 60000
+      # DHIS 2 resource types that will be synchronized.
+      resource-types:
+      - ORGANIZATION_UNIT
+      # - TRACKED_ENTITY
+      # - PROGRAM_STAGE_EVENT
+```
+
 ## Register Identifier Systems
 ### Register Organization Identifier System
 ```bash
