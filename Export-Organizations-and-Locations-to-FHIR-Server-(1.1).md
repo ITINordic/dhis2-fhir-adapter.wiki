@@ -95,6 +95,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   },
   "fhirEndpoint": {
     "baseUrl": "http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3",
+    "expEnabled": true,
     "useRemote": true
   },
   "adapterEndpoint": {
