@@ -36,16 +36,6 @@ dhis2.fhir-adapter:
     dstu3-enabled: false
     # Specifies if R4 FHIR interfaces should be enabled.
     r4-enabled: false
-  endpoint:
-    # Authentication data to access metadata on DHIS2 installation.
-    # The complete metadata (organization units, tracked entity types, 
-    # tracked entity attributes, tracker programs, tracker program stages) 
-    # must be accessible.
-    system-authentication:
-      # The username that is used to connect to DHIS2 to access the metadata.
-      username: fhir
-      # The password that is used to connect to DHIS2 to access the metadata.
-      password: Fhir_123
 ```
 
 In order to enable just the export of DHIS 2 Organisation Units, the following adjustment should be made. The resource types `TRACKED_ENTITY` and `PROGRAM_STAGE_EVENT` should be commented out.
@@ -90,6 +80,8 @@ The FHIR Endpoint contains no authorization header for the FHIR Server. This can
 
 The encoding of username and password to a basic authorization header can be done for example on the following web site (no security critical data should be entered there): https://www.blitter.se/utils/basic-authentication-header-generator/
 
+For the connection to DHIS 2 a specific user that is only user by the Adapter must be created.
+
 ```bash
 curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f -d '{
   "name": "FHIR Server",
@@ -98,8 +90,8 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "fhirVersion": "DSTU3",
   "dhisEndpoint": {
     "authenticationMethod": "BASIC",
-    "username": "admin",
-    "password": "district"
+    "username": "fhir",
+    "password": "Fhir_123"
   },
   "fhirEndpoint": {
     "baseUrl": "http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3",
