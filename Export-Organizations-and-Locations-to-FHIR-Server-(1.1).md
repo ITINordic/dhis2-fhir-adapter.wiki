@@ -40,7 +40,7 @@ dhis2.fhir-adapter:
 
 In order to enable just the export of DHIS 2 Organisation Units, the following adjustment should be made. The resource types `TRACKED_ENTITY` and `PROGRAM_STAGE_EVENT` should be commented out.
 
-```
+```yaml
 dhis2.fhir-adapter:
   sync:
     processor:
