@@ -1,5 +1,5 @@
 # Overview
-The following description contains the setup to export DHIS 2 Organisation Units to FHIR Organisations and Locations on a FHIR Server (in this example a HAPI FHIR JPA Server). 
+The following description contains the setup to export DHIS 2 Organisation Units to FHIR Organisations and Locations on a FHIR Server (in this example a HAPI FHIR JPA Server is used). 
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
