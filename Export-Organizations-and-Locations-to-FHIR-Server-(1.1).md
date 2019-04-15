@@ -158,4 +158,4 @@ curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json
 # Setup of HAPI FHIR JPA Server
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter.
 
-# Enable export of all existing DHIS 2 Organisation Units
+# Enable Export of all existing DHIS 2 Organisation Units
