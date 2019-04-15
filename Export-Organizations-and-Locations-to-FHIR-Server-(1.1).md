@@ -1,0 +1,127 @@
+# Overview
+The following description contains the setup to export DHIS 2 Organisation Units to FHIR Organisations and Locations on a FHIR Server (in this example a HAPI FHIR JPA Server). 
+
+# Setup of DHIS2 FHIR Adapter
+The DHIS2 FHIR Adapter receives regular notifications from an external job that instructs the Adapter to poll for created or updated FHIR resources on the FHIR server.
+
+Export must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings.
+
+```yaml
+spring:
+  # Settings of the Artemis message queueing system. For a non-clustered
+  # installation the embedded client can be used where the data is stored
+  # on the local file system.
+  artemis:
+    # Settings for the embedded client, that can be used for a non-clustered
+    # installation.
+    embedded:
+      # Specifies of the embedded client should be enabled. If the adapter
+      # runs in a clustered environment the embedded client must not be enabled
+      # and host, port, username and password for the Artemis broker must be
+      # specified.
+      enabled: true
+
+management:
+  health:
+    jms:
+      # JMS health check can be enabled when Artemis queue is available.
+      enabled: false
+
+dhis2.fhir-adapter:
+  # Specifies if the automatic export of DHIS2 resources to FHIR resources is enabled.
+  # Since the data is polled from DHIS2 currently the polling should not be done too
+  # often to save resources on DHIS2.
+  export-enabled: true
+  # Specifies if the FHIR interfaces should be enabled.
+  fhir-rest-interfaces:
+    # Specifies if DSTU3 FHIR interfaces should be enabled.
+    dstu3-enabled: false
+    # Specifies if R4 FHIR interfaces should be enabled.
+    r4-enabled: false
+```
+
+## Register Identifier Systems
+### Register Organization Identifier System
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/c4e9ac6a-cc8f-4c73-aab6-0fa6775c0ca3 -d '{
+  "name": "Sierra Leone Organization ID",
+  "code": "SL_ORGANIZATION_ID",
+  "systemUri": "http://example.sl/organizations",
+  "fhirDisplayName": "Sierra Leone Organization ID"
+}'
+```
+
+### Register Location Identifier System
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/systems/2dd51309-3319-40d2-9a1f-be2a102df4a7 -d '{
+  "name": "Sierra Leone Location ID",
+  "code": "SL_LOCATION_ID",
+  "systemUri": "http://example.sl/locations",
+  "fhirDisplayName": "Sierra Leone Location ID"
+}'
+```
+
+## FHIR Client for FHIR Server
+### Create FHIR Client
+The FHIR Endpoint contains no authorization header for the FHIR Server. This can be configured as needed. The adapter endpoint contains the authorization header that must be sent when polling for the created and updated FHIR resources. This must be set, but is not used for export only use cases.
+
+The encoding of username and password to a basic authorization header can be done for example on the following web site (no security critical data should be entered there): https://www.blitter.se/utils/basic-authentication-header-generator/
+
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f -d '{
+  "name": "FHIR Server",
+  "code": "FHIR_SERVER",
+  "description": "HAPI FHIR JPA Server.",
+  "fhirVersion": "DSTU3",
+  "dhisEndpoint": {
+    "authenticationMethod": "BASIC",
+    "username": "admin",
+    "password": "district"
+  },
+  "fhirEndpoint": {
+    "baseUrl": "http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3",
+    "useRemote": true
+  },
+  "adapterEndpoint": {
+    "baseUrl": "http://localhost:8081",
+    "authorizationHeader": "Bearer jhsj832jDShf8ehShdu7ejhDhsilwmdsgs",
+    "subscriptionType": "REST_HOOK"
+  }
+}'
+```
+
+### Create FHIR Client Resources
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources/5af512d5-df99-4f0c-b938-d5810931470b -d '{
+  "fhirResourceType": "ORGANIZATION",
+  "fhirClient": "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f",
+  "exportOnly": true
+}'
+```
+
+```bash
+curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientResources/475ac668-0e26-4fc8-b13f-04b0e852148f -d '{
+  "fhirResourceType": "LOCATION",
+  "fhirClient": "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f",
+  "exportOnly": true
+}'
+```
+
+### Create FHIR Client Systems
+```bash
+curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
+  "fhirResourceType": "ORGANIZATION",
+  "fhirClient": "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f",
+  "system": "http://localhost:8081/api/systems/c4e9ac6a-cc8f-4c73-aab6-0fa6775c0ca3"
+}'
+```
+
+```bash
+curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localhost:8081/api/fhirClientSystems -d '{
+  "fhirResourceType": "LOCATION",
+  "fhirClient": "http://localhost:8081/api/fhirClients/73cd99c5-0ca8-42ad-a53b-1891fccce08f",
+  "system": "http://localhost:8081/api/systems/2dd51309-3319-40d2-9a1f-be2a102df4a7"
+}'
+```
+
+
