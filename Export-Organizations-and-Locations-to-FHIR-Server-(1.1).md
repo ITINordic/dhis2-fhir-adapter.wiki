@@ -2,7 +2,7 @@
 The following description contains the setup to export DHIS 2 Organisation Units to FHIR Organisations and Locations on a FHIR Server (in this example a HAPI FHIR JPA Server is used). 
 
 # Setup of DHIS2 FHIR Adapter
-Export must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings.
+Export must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings. Please note, the system authentication user for DHIS 2 must not be `admin'. A specific user must be created for the Adapter with appropriate permissions. In the example below DHIS 2 user named `fhir` is used.
 
 ```yaml
 spring:
@@ -36,6 +36,16 @@ dhis2.fhir-adapter:
     dstu3-enabled: false
     # Specifies if R4 FHIR interfaces should be enabled.
     r4-enabled: false
+  endpoint:
+    # Authentication data to access metadata on DHIS2 installation.
+    # The complete metadata (organization units, tracked entity types, 
+    # tracked entity attributes, tracker programs, tracker program stages) 
+    # must be accessible.
+    system-authentication:
+      # The username that is used to connect to DHIS2 to access the metadata.
+      username: fhir
+      # The password that is used to connect to DHIS2 to access the metadata.
+      password: Fhir_123
 ```
 
 In order to enable just the export of DHIS 2 Organisation Units, the following adjustment should be made. The resource types `TRACKED_ENTITY` and `PROGRAM_STAGE_EVENT` should be commented out.
