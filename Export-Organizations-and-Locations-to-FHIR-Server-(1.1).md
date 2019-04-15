@@ -137,4 +137,22 @@ curl -XPOST -u admin:district -H 'Content-Type: application/json' http://localho
 }'
 ```
 
+## Enable FHIR Update and FHIR Delete for FHIR Organisations and Locations
+```bash
+curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/rules/d0e1472a-05e6-47c9-b36b-ff1f06fec352 -d '{
+  "fhirUpdateEnabled": true,
+  "fhirDeleteEnabled": true
+}'
+```
 
+```bash
+curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/rules/b9546b02-4adc-4868-a4cd-d5d7789f0df0 -d '{
+  "fhirUpdateEnabled": true,
+  "fhirDeleteEnabled": true
+}'
+```
+
+# Setup of HAPI FHIR JPA Server
+The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter.
+
+# Enable export of all existing DHIS 2 Organisation Units
