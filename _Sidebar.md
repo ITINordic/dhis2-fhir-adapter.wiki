@@ -37,6 +37,7 @@
 - [FHIR Administrative Gender to DHIS 2 Code Set Code](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-Administrative-Gender-to-DHIS-2-Code-Set-Code-(1.1))
 - [Create Tracker Program with Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Tracker-Program-with-Vital-Sign-(1.1))
 - [Add SNOMED CT Code for Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/SNOMED-CT-for-Vital-Sign-(1.1))
+- [Export Organizations and Locations to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Export-Organizations-and-Locations-to-FHIR-Server-(1.1))
 
 # Related Items
 - [Connecting OpenMRS to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connecting-OpenMRS-(EMR)-to-a-FHIR-Server)
