@@ -88,6 +88,7 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   "code": "FHIR_SERVER",
   "description": "HAPI FHIR JPA Server.",
   "fhirVersion": "DSTU3",
+  "expEnabled": true,
   "dhisEndpoint": {
     "authenticationMethod": "BASIC",
     "username": "fhir",
@@ -95,7 +96,6 @@ curl -XPUT -u admin:district -H 'Content-Type: application/json' http://localhos
   },
   "fhirEndpoint": {
     "baseUrl": "http://localhost:8082/hapi-fhir-jpaserver-example/baseDstu3",
-    "expEnabled": true,
     "useRemote": true
   },
   "adapterEndpoint": {
@@ -159,3 +159,16 @@ curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter.
 
 # Enable Export of all existing DHIS 2 Organisation Units
+Resetting the last updated timestamp for the synchronization from DHIS 2 cannot be done by invoking a REST service. In order to do this, connect to the DHIS 2 FHIR Adapter database:
+
+```bash
+sudo -u postgres psql dhis2-fhir
+```
+
+Afterwards issue the following SQL command:
+
+```sql
+UPDATE fhir_dhis_sync_group_update SET last_updated='2000-01-01 00:00:00' WHERE id='22204dd4-05d9-4cdd-96a8-ed742087d469';
+```
+
+This triggers the full synchronization of the DHIS 2 Organisation Units to the FHIR Server.
