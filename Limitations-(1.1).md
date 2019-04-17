@@ -3,7 +3,7 @@ The current versions has the limitations that are detailed in the following sect
 ### FHIR REST Interfaces
 The *current* purpose of the FHIR REST interfaces is not to replace the existing DHIS 2 interfaces. The FHIR REST interfaces that are provided by the Adapter should allow systems to access DHIS 2 Tracker using FHIR.
 
-The conformance statement may not contain the finally available fields that are available for filtering of FHIR resources. These depend on the mapping of the FHIR resources and information is not yet included in the conformance statement.
+The conformance statement may not contain the finally available fields that are available for filtering of FHIR resources. These depend on the mapping of the FHIR resources and information is not yet included in the conformance statement. Additionally, the conformance statement may contain more FHIR resources and operations on them than the configured mapping defines.
 
 ### Import to DHIS 2 with FHIR Subscriptions
 The Adapter supports REST Hook based FHIR Subscriptions with and without payload. Other subscription types are not yet supported.
