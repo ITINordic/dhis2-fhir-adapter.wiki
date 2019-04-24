@@ -38,6 +38,7 @@
 - [Create Tracker Program with Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Tracker-Program-with-Vital-Sign-(1.1))
 - [Add SNOMED CT Code for Vital Sign](https://github.com/dhis2/dhis2-fhir-adapter/wiki/SNOMED-CT-for-Vital-Sign-(1.1))
 - [Export Organizations and Locations to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Export-Organizations-and-Locations-to-FHIR-Server-(1.1))
+- [Export Patients to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Export-Patients-to-FHIR-Server-(1.1))
 
 # Related Items
 - [Connecting OpenMRS to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connecting-OpenMRS-(EMR)-to-a-FHIR-Server)
