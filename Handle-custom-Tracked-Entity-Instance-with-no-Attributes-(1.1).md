@@ -7,7 +7,7 @@ The following example sets the reference to the Tracked Entity Attribute with th
 ```bash
 curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/trackedEnities/4203754d-2177-4a44-86aa-2de31ee4c8ee -d '{
   "trackedEntityIdentifierReference": {
-    "value": "National Identifier",
+    "value": "National identifier",
     "type": "NAME"
   }
 }'
