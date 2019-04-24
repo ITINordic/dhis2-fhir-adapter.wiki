@@ -157,6 +157,12 @@ curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json
 }'
 ```
 
+```bash
+curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/trackedEntities/4203754d-2177-4a44-86aa-2de31ee4c8ee -d '{
+  "fhirUpdateEnabled": true
+}'
+```
+
 # Setup of HAPI FHIR JPA Server
 The FHIR Server must use the FHIR version as specified when creating the FHIR client of the Adapter.
 
