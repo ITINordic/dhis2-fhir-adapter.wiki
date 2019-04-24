@@ -2,7 +2,7 @@
 The following description contains the setup to export DHIS 2 Tracked Entity Instances to FHIR Patients on a FHIR Server (in this example a HAPI FHIR JPA Server is used). 
 
 # Setup of DHIS2 FHIR Adapter
-Export must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings. Please note, the system authentication user for DHIS 2 must not be `admin'. A specific user must be created for the Adapter with appropriate permissions. In the example below DHIS 2 user named `fhir` is used.
+Export must have been enabled in the configuration file of the DHIS2 FHIR Adapter. The snippet below contains the relevant settings. Please note, the system authentication user for DHIS 2 must not be `admin`. A specific user must be created for the Adapter with appropriate permissions. In the example below DHIS 2 user named `fhir` is used.
 
 ```yaml
 spring:
