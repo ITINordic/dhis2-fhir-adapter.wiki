@@ -38,7 +38,7 @@ dhis2.fhir-adapter:
     r4-enabled: false
 ```
 
-In order to enable just the export of DHIS 2 Tracked Entity Instances, the following adjustment should be made. The resource type  `PROGRAM_STAGE_EVENT` should be commented out. The resource type `ORGANIZATION_UNIT` may be commented out if DHIS 2 Organisation Units should not be synchronized by default. If the configuration of the Adapter requires that FHIR Patients reference FHIR Organizations, the Adapter will create those missing FHIR Organisations according to the defined rules automatically.
+In order to enable just the export of DHIS 2 Tracked Entity Instances, the following adjustment should be made. The resource type  `PROGRAM_STAGE_EVENT` should be commented out. The resource type `ORGANIZATION_UNIT` may be commented out if DHIS 2 Organisation Units should not be synchronized by default. If the configuration of the Adapter requires that FHIR Patients reference FHIR Organizations, the Adapter will create those missing FHIR Organisations according to the defined rules automatically. Missing FHIR Organizations slow down the export of DHIS 2 Tracked Entity Instances.
 
 ```yaml
 dhis2.fhir-adapter:
