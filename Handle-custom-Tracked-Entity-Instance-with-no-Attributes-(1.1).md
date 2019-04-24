@@ -2,7 +2,16 @@
 The following description contains the setup of a DHIS 2 Tracked Entity Type that contains only the National Identifier as Tracked Entity Attribute.
 
 # Defining the National Identifier Tracked Entity Attribute
+The following example sets the reference to the Tracked Entity Attribute with the name `National Identifier`. This Tracked Entity Attribute must have been assigned to the Tracked Entity Type `Person`.
 
+```bash
+curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/trackedEnities/4203754d-2177-4a44-86aa-2de31ee4c8ee -d '{
+  "trackedEntityIdentifierReference": {
+    "value": "National Identifier",
+    "type": "NAME"
+  }
+}'
+```
 
 # Update of Import and Export Transformations
 The pre-configured Tracked Entity Rule must use transformation scripts that do nothing. This can simply be achieved by resetting the references to these scripts in the corresponding rules.
