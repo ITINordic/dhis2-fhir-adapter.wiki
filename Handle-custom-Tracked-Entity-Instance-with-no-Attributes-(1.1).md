@@ -5,7 +5,7 @@ The following description contains the setup of a DHIS 2 Tracked Entity Type tha
 The following example sets the reference to the Tracked Entity Attribute with the name `National Identifier`. This Tracked Entity Attribute must have been assigned to the Tracked Entity Type `Person`.
 
 ```bash
-curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/trackedEnities/4203754d-2177-4a44-86aa-2de31ee4c8ee -d '{
+curl -XPATCH -i -u admin:district -H 'Content-Type: application/merge-patch+json' http://localhost:8081/api/trackedEntities/4203754d-2177-4a44-86aa-2de31ee4c8ee -d '{
   "trackedEntityIdentifierReference": {
     "value": "National identifier",
     "type": "NAME"
