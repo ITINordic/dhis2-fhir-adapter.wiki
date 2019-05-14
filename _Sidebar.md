@@ -22,6 +22,7 @@
 - [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
 - [Coding Systems](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Coding-Systems-(1.1))
 - [Configure FHIR Resources](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Configure-FHIR-Resource-(1.1))
+- [Export and Import](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Metadata-Export-and-Import-(1.1))
 - [Limitations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Limitations-(1.1))
 
 ## API
