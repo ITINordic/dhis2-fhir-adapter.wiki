@@ -16,3 +16,19 @@ The following query parameters are supported.
 | includeTrackedEntities | false | Specifies if tracked entity mappings should be included in the export. Tracked entity mappings require often profiling and should normally not overridden on other systems. |
 | includeResourceMappings | false | Specifies if resource mappings should be included in the export. Resource mappings require often profiling and should normally not overridden on other systems. |
 | download          | false         | Specifies if the resulting JSON file will be offered as a download by the browser. Otherwise the content of the export may be shown in the browser windows. |
+
+# Metadata Import
+Previously exported metadata can be imported again. Specific parts of the exported metadata can be skipped. 
+
+```bash
+curl -u admin:district -XPOST -H "Content-Type: application/json" -i -d "@metadata.json" http://localhost:8081/api/metadata
+```
+
+The following query parameters are supported.
+
+| Parameter         | Default Value | Description |
+|-------------------|---------------|-------------|
+| updateResourceMappings | false | Specifies if resource mappings should be updated. If this is disabled, only new resource mappings will be imported. |
+| updateCodes | false | Specifies if code related metadata should be updated. If this is disabled, only new code related metadata will be imported. |
+| updateScripts | false | Specifies if script related metadata should be updated. If this is disabled, only new script related metadata will be imported. |
+
