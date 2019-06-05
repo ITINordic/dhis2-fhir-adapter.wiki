@@ -13,4 +13,6 @@ The following query parameters are supported.
 |-------------------|---------------|-------------|
 | trackerProgramId  | _All_         | The Adapter IDs of one or more Tracker Programs that should be exported. |
 | excludedSystemUri | _None_        | The system URIs of one or more system for which no codes should be exported (e.g. http://snomed.info/sct) |
+| includeTrackedEntities | false | Specifies if tracked entity mappings should be included in the export. Tracked entity mappings require often profiling and should normally not overridden on other systems. |
+| includeResourceMappings | false | Specifies if resource mappings should be included in the export. Resource mappings require often profiling and should normally not overridden on other systems. |
 | download          | false         | Specifies if the resulting JSON file will be offered as a download by the browser. Otherwise the content of the export may be shown in the browser windows. |
