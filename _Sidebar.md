@@ -17,7 +17,7 @@
 
 # Version 1.1
 - [Initial Setup](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Initial-Setup-(1.1))
-- [Excel-Import-of-Mappings](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Excel-Import-of-Mappings-(1.1))
+- [Excel Import of Mappings](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Excel-Import-of-Mappings-(1.1))
 - [FHIR REST Interfaces](https://github.com/dhis2/dhis2-fhir-adapter/wiki/FHIR-REST-Interfaces-(1.1))
 - [Connect a new FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-a-new-FHIR-Server-(1.1))
 - [Constants](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Constants-(1.1))
