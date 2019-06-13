@@ -29,6 +29,86 @@ The JavaScript library for rules and transformations from DHIS 2 to FHIR can be 
  */
 
 /**
+ * Utilities for retrieving data from a client FHIR service.
+ */
+var FhirClientUtils = (function ()
+{
+  function FhirClientUtils()
+  {
+  }
+
+  return FhirClientUtils;
+}());
+var fhirClientUtils = new FhirClientUtils();
+
+/**
+ * Utilities to handle DHIS2 to FHIR transformations of FHIR identifiers.
+ */
+var IdentifierUtils = (function ()
+{
+  function IdentifierUtils()
+  {
+  }
+
+  /**
+   * Adds or updated the identifier with the specified system URI on the specified
+   * FHIR resource. An error occurs if the specified FHIR resource does not support
+   * identifiers.
+   * 
+   * @param resource The FHIR resource on which the identifier should be set or updated.
+   * @param system   The system URI of the identifier that should be set or updated.
+   * @param value    The identifier value itself that should be set or updated (in
+   *                 context of the system URI).
+   */
+  IdentifierUtils.prototype.addOrUpdateIdentifier = function (resource, system, value) {};
+
+  return IdentifierUtils;
+}());
+var identifierUtils = new IdentifierUtils();
+
+/**
+ * Point geometry with a longitude and latitude.
+ */
+var Location = (function ()
+{
+  function Location()
+  {
+    /**
+     * Returns the latitude of the point geometry.
+     */
+    this.latitude = null;
+
+    /**
+     * Returns the longitude of the point geometry.
+     */
+    this.longitude = null;
+
+  }
+
+  /**
+   * @param o 
+   * @return 
+   */
+  Location.prototype.equals = function (o) {};
+
+  /**
+   * Returns the latitude of the point geometry.
+   * 
+   * @return Returns the latitude of the point geometry.
+   */
+  Location.prototype.getLatitude = function () {};
+
+  /**
+   * Returns the longitude of the point geometry.
+   * 
+   * @return Returns the longitude of the point geometry.
+   */
+  Location.prototype.getLongitude = function () {};
+
+  return Location;
+}());
+
+/**
  * Reference to an entry that is stored on DHIS2 (by ID, unique name or unique
  * code).
  */
@@ -80,314 +160,6 @@ var Reference = (function ()
 }());
 
 /**
- * The current DHIS 2 request (created or updated resource) that caused the
- * execution of the transformation.
- */
-var DhisRequest = (function ()
-{
-  function DhisRequest()
-  {
-    /**
-     * Returns if complete transformation should be performed. Otherwise just the
-     * resource specific data will be transformed.
-     */
-    this.completeTransformation = null;
-
-    /**
-     * Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a remote FHIR
-     * system.
-     */
-    this.dhisFhirId = null;
-
-    /**
-     * Returns if the resulting FHIR resource should contain to other resources.
-     */
-    this.includeReferences = null;
-
-    /**
-     * Returns the timestamp when the processed DHIS 2 resource has been updated the
-     * last time.
-     */
-    this.lastUpdated = null;
-
-    /**
-     * Returns the processed DHIS 2 resource type as Java enumeration (e.g.
-     * TRACKED_ENTITY as enum constant).
-     */
-    this.resourceType = null;
-
-  }
-
-  /**
-   * Returns the timestamp when the processed DHIS 2 resource has been updated the
-   * last time.
-   * 
-   * @return Returns the timestamp when the processed DHIS 2 resource has been
-   *         updated the last time.
-   */
-  DhisRequest.prototype.getLastUpdated = function () {};
-
-  /**
-   * Returns the processed DHIS 2 resource type as Java enumeration (e.g.
-   * TRACKED_ENTITY as enum constant).
-   * 
-   * @return Returns the processed DHIS 2 resource type as Java enumeration (e.g.
-   *         TRACKED_ENTITY as enum constant).
-   */
-  DhisRequest.prototype.getResourceType = function () {};
-
-  /**
-   * Returns if complete transformation should be performed. Otherwise just the
-   * resource specific data will be transformed.
-   * 
-   * @return Returns if complete transformation should be performed. Otherwise just
-   *         the resource specific data will be transformed.
-   */
-  DhisRequest.prototype.isCompleteTransformation = function () {};
-
-  /**
-   * Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a remote FHIR
-   * system.
-   * 
-   * @return Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a
-   *         remote FHIR system.
-   */
-  DhisRequest.prototype.isDhisFhirId = function () {};
-
-  /**
-   * Returns if the resulting FHIR resource should contain to other resources.
-   * 
-   * @return Returns if the resulting FHIR resource should contain to other
-   *         resources.
-   */
-  DhisRequest.prototype.isIncludeReferences = function () {};
-
-  return DhisRequest;
-}());
-
-/**
- * Contains the combination of system URI and code.
- */
-var SystemCodeValue = (function ()
-{
-  function SystemCodeValue()
-  {
-    /**
-     * Returns the code.
-     */
-    this.code = null;
-
-    /**
-     * Returns the display name that is not available in all contexts.
-     */
-    this.displayName = null;
-
-    /**
-     * Returns the system URI.
-     */
-    this.system = null;
-
-  }
-
-  /**
-   * @param o 
-   * @return 
-   */
-  SystemCodeValue.prototype.equals = function (o) {};
-
-  /**
-   * Returns the code.
-   * 
-   * @return Returns the code.
-   */
-  SystemCodeValue.prototype.getCode = function () {};
-
-  /**
-   * Returns the display name that is not available in all contexts.
-   * 
-   * @return Returns the display name that is not available in all contexts.
-   */
-  SystemCodeValue.prototype.getDisplayName = function () {};
-
-  /**
-   * Returns the system URI.
-   * 
-   * @return Returns the system URI.
-   */
-  SystemCodeValue.prototype.getSystem = function () {};
-
-  /**
-   * Returns the string representation of system URI and code. The string
-   * representation contains the system URI and the code separated by a pipe
-   * character (as used by FHIR searches).
-   * 
-   * @return 
-   */
-  SystemCodeValue.prototype.toString = function () {};
-
-  return SystemCodeValue;
-}());
-
-/**
- * The context of the current transformation.
- */
-var DhisContext = (function ()
-{
-  function DhisContext()
-  {
-    /**
-     * Returns the DHIS request (type DhisRequest) that causes the current
-     * transformation execution.
-     */
-    this.dhisRequest = null;
-
-    /**
-     * Returns the code of the FHIR client that is associated with the execution of the
-     * current transformation.
-     */
-    this.fhirClientCode = null;
-
-    /**
-     * Returns if the current transformation groups FHIR resources.
-     */
-    this.grouping = null;
-
-    /**
-     * Returns if the adapter should add an adapter specific identifier when creating
-     * or updating resources.
-     */
-    this.useAdapterIdentifier = null;
-
-    /**
-     * Returns the FHIR version of the processed FHIR resource as Java enumeration
-     * (e.g. DSTU3 as enum constant).
-     */
-    this.version = null;
-
-  }
-
-  /**
-   * Causes that the current transformation will fail with the specified message due
-   * to invalid data.
-   * 
-   * @param message The reason that specifies why the transformation data is invalid.
-   */
-  DhisContext.prototype.fail = function (message) {};
-
-  /**
-   * Returns the DHIS FHIR resource reference for the specified DHIS resource.
-   * Optionally the FHIR resource types can be limited to the specified FHIR resource
-   * types.
-   * 
-   * @param dhisResource      The DHIS resource for which a FHIR resource reference
-   *                          should be returned.
-   * @param fhirResourceTypes Zero or more FHIR resource types of the returned reference.
-   *                          If no resource type is specified any FHIR resource type may
-   *                          be returned in the reference.
-   * @return Returns the DHIS FHIR resource reference for the DHIS resource or null
-   *         if no matching rule can be found.
-   */
-  DhisContext.prototype.getDhisFhirResourceReference = function (dhisResource, fhirResourceTypes) {};
-
-  /**
-   * Returns the DHIS FHIR resource references for the specified DHIS resource.
-   * Optionally the FHIR resource types can be limited to the specified FHIR resource
-   * types.
-   * 
-   * @param dhisResource      The DHIS resource for which a FHIR resource reference
-   *                          should be returned.
-   * @param fhirResourceTypes Zero or more FHIR resource types of the returned reference.
-   *                          If no resource type is specified any FHIR resource type may
-   *                          be returned in the reference.
-   * @return Returns the DHIS FHIR resource references for the DHIS resource or an
-   *         empty list if no matching rule can be found.
-   */
-  DhisContext.prototype.getDhisFhirResourceReferences = function (dhisResource, fhirResourceTypes) {};
-
-  /**
-   * Returns the DHIS request (type DhisRequest) that causes the current
-   * transformation execution.
-   * 
-   * @return Returns the DHIS request (type DhisRequest) that causes the current
-   *         transformation execution.
-   */
-  DhisContext.prototype.getDhisRequest = function () {};
-
-  /**
-   * Returns the code of the FHIR client that is associated with the execution of the
-   * current transformation.
-   * 
-   * @return Returns the code of the FHIR client that is associated with the
-   *         execution of the current transformation.
-   */
-  DhisContext.prototype.getFhirClientCode = function () {};
-
-  /**
-   * Returns the FHIR version of the processed FHIR resource as Java enumeration
-   * (e.g. DSTU3 as enum constant).
-   * 
-   * @return Returns the FHIR version of the processed FHIR resource as Java
-   *         enumeration (e.g. DSTU3 as enum constant).
-   */
-  DhisContext.prototype.getVersion = function () {};
-
-  /**
-   * Returns if the current transformation groups FHIR resources.
-   * 
-   * @return Returns if the current transformation groups FHIR resources.
-   */
-  DhisContext.prototype.isGrouping = function () {};
-
-  /**
-   * Returns if the adapter should add an adapter specific identifier when creating
-   * or updating resources.
-   * 
-   * @return Returns if the adapter should add an adapter specific identifier when
-   *         creating or updating resources.
-   */
-  DhisContext.prototype.isUseAdapterIdentifier = function () {};
-
-  /**
-   * Causes that the current transformation will fail due to the specified missing
-   * resource. It will be tried to create the missing resource.
-   * 
-   * @param dhisResourceId The DHIS resource ID that is missing.
-   */
-  DhisContext.prototype.missingDhisResource = function (dhisResourceId) {};
-
-  /**
-   * Returns the current timestamp as date/time.
-   * 
-   * @return The current timestamp as date/time.
-   */
-  DhisContext.prototype.now = function () {};
-
-  return DhisContext;
-}());
-var context = new DhisContext();
-
-/**
- * Utilities to handle DHIS2 to FHIR transformations of FHIR encounters.
- */
-var EncounterUtils = (function ()
-{
-  function EncounterUtils()
-  {
-  }
-
-  /**
-   * Returns the encounter status for the specified code.
-   * 
-   * @param code The code for which a encounter status should be returned.
-   * @return The encounter status for the specified code.
-   */
-  EncounterUtils.prototype.getEncounterStatus = function (code) {};
-
-  return EncounterUtils;
-}());
-var encounterUtils = new EncounterUtils();
-
-/**
  * Utilities to handle DHIS2 to FHIR transformations of FHIR locations.
  */
 var LocationUtils = (function ()
@@ -409,116 +181,46 @@ var LocationUtils = (function ()
 var locationUtils = new LocationUtils();
 
 /**
- * Utilities to handle DHIS2 to FHIR transformations of date time value.
+ * Utilities to handle DHIS2 to FHIR transformations of administrative gender.
  */
-var DateTimeUtils = (function ()
+var GenderUtils = (function ()
 {
-  function DateTimeUtils()
+  function GenderUtils()
   {
   }
 
   /**
-   * Returns a date/time element for the specified date/time value.
+   * Returns the administrative gender for the specified DHIS option value.
    * 
-   * @param dateTime The date/time value that should be converted.
-   * @return Returns if the specified date/time value as date/time element.
+   * @param optionValue The DHIS option value for the gender.
+   * @return 
    */
-  DateTimeUtils.prototype.getDateTimeElement = function (dateTime) {};
+  GenderUtils.prototype.getAdministrativeGender = function (optionValue) {};
 
-  /**
-   * Returns a date/time element for the specified date/time value with day
-   * precision.
-   * 
-   * @param dateTime The date/time value that should be converted.
-   * @return Returns if the specified date/time value as date/time element with day
-   *         precision.
-   */
-  DateTimeUtils.prototype.getDayDateTimeElement = function (dateTime) {};
-
-  /**
-   * Returns a date/time element for the specified date/time value when it has at
-   * least day precision. A date/time element value may have only year or month
-   * precision.
-   * 
-   * @param dateTime The date/time value for which the evaluation should be performed.
-   * @return Returns if the specified date/time value as date/time element or null
-   *         when it has not at least day precision.
-   */
-  DateTimeUtils.prototype.getPreciseDateElement = function (dateTime) {};
-
-  return DateTimeUtils;
+  return GenderUtils;
 }());
-var dateTimeUtils = new DateTimeUtils();
+var genderUtils = new GenderUtils();
 
 /**
- * Utilities to handle DHIS2 to FHIR transformations of vital signs.
+ * Utilities to handle DHIS2 to FHIR transformations of FHIR encounters.
  */
-var VitalSignUtils = (function ()
+var EncounterUtils = (function ()
 {
-  function VitalSignUtils()
-  {
-  }
-
-  return VitalSignUtils;
-}());
-var vitalSignUtils = new VitalSignUtils();
-
-/**
- * Utilities for GEO information handling.
- */
-var GeoUtils = (function ()
-{
-  function GeoUtils()
+  function EncounterUtils()
   {
   }
 
   /**
-   * Creates the location position from the specified coordinates (latitude and
-   * longitude).
+   * Returns the encounter status for the specified code.
    * 
-   * @param coordinates The coordinates (must be a single point as location) that should
-   *                    be set as GEO location extension in the address.
-   * @return Returns the coordinates as location position with latitude and longitude
-   *         or null if the coordinates do not specify a position.
+   * @param code The code for which a encounter status should be returned.
+   * @return The encounter status for the specified code.
    */
-  GeoUtils.prototype.createLocationPosition = function (coordinates) {};
+  EncounterUtils.prototype.getEncounterStatus = function (code) {};
 
-  /**
-   * Returns if the specified string representation of coordinates is a location.
-   * 
-   * @param coordinates The coordinate string representation that should be checked.
-   * @return If the specified coordinates represent the string representation of a
-   *         location.
-   */
-  GeoUtils.prototype.isLocation = function (coordinates) {};
-
-  /**
-   * Returns the location from the FHIR element address (FHIR extension
-   * http://hl7.org/fhir/StructureDefinition/geolocation).
-   * 
-   * @param element     The FHIR element address from which the location should be
-   *                    returned.
-   * @param coordinates The coordinates (must be a single point as location) that should
-   *                    be set as GEO location extension in the address.
-   */
-  GeoUtils.prototype.updateAddress = function (element, coordinates) {};
-
-  return GeoUtils;
+  return EncounterUtils;
 }());
-var geoUtils = new GeoUtils();
-
-/**
- * Utilities for retrieving data from a client FHIR service.
- */
-var FhirClientUtils = (function ()
-{
-  function FhirClientUtils()
-  {
-  }
-
-  return FhirClientUtils;
-}());
-var fhirClientUtils = new FhirClientUtils();
+var encounterUtils = new EncounterUtils();
 
 /**
  * Utilities to handle DHIS2 to FHIR transformations of FHIR resources.
@@ -581,107 +283,52 @@ var FhirResourceUtils = (function ()
 var fhirResourceUtils = new FhirResourceUtils();
 
 /**
- * Utilities to handle DHIS2 to FHIR transformations of human names.
+ * Organization unit.
  */
-var HumanNameUtils = (function ()
+var OrganizationUnit = (function ()
 {
-  function HumanNameUtils()
-  {
-  }
-
-  /**
-   * Updates the given name of the human name with the components if the specified
-   * first name (separated by space).
-   * 
-   * @param humanName The FHIR human name on which the given name should be updated.
-   * @param firstName All first names separated by space characters.
-   */
-  HumanNameUtils.prototype.updateGiven = function (humanName, firstName) {};
-
-  return HumanNameUtils;
-}());
-var humanNameUtils = new HumanNameUtils();
-
-/**
- * Utilities to handle DHIS2 to FHIR transformations of administrative gender.
- */
-var GenderUtils = (function ()
-{
-  function GenderUtils()
-  {
-  }
-
-  /**
-   * Returns the administrative gender for the specified DHIS option value.
-   * 
-   * @param optionValue The DHIS option value for the gender.
-   * @return 
-   */
-  GenderUtils.prototype.getAdministrativeGender = function (optionValue) {};
-
-  return GenderUtils;
-}());
-var genderUtils = new GenderUtils();
-
-/**
- * Utilities to handle DHIS2 to FHIR transformations for codes (either code
- * mappings or converting to codes from FHIR codeable concepts and identifiers).
- */
-var CodeUtils = (function ()
-{
-  function CodeUtils()
+  function OrganizationUnit()
   {
     /**
-     * Returns the FHIR codeable concept that is associated with this rule. Only codes
-     * that are preferred for export are included.
+     * Returns the date and time when the resource has been updated the last time or
+     * null if this is a new resource.
      */
-    this.ruleCodeableConcept = null;
+    this.lastUpdated = null;
 
   }
 
   /**
-   * Returns the mapped code (field code or if available field mappedCode of adapter
-   * resource code) for the specified FHIR resource type dependent code. As system
-   * URI the value associated with the FHIR resource type of the FHIR client system
-   * (adapter resource fhirClientSystems) of the current transformation context is
-   * used.
+   * Returns the date and time when the resource has been updated the last time or
+   * null if this is a new resource.
    * 
-   * @param mappedCode       The code in context of mapped code for the system URI for
-   *                         the specified FHIR resource type.
-   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
-   *                         underscores) from which the associated system URI should be
-   *                         taken.
-   * @return The associated code that belongs to the specified mapped code.
+   * @return Returns the date and time when the resource has been updated the last
+   *         time or null if this is a new resource.
    */
-  CodeUtils.prototype.getByMappedCode = function (mappedCode, fhirResourceType) {};
+  OrganizationUnit.prototype.getLastUpdated = function () {};
 
-  /**
-   * Returns the specified code without the code prefix that has been defined for the
-   * specified resource type of the currently used FHIR client.
-   * 
-   * @param code             The code with our without a prefix that should be returned
-   *                         without a code prefix.
-   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
-   *                         underscores) from which the associated system URI should be
-   *                         taken.
-   * @return The code without the code prefix that has been defined for the resource
-   *         type.
-   */
-  CodeUtils.prototype.getCodeWithoutPrefix = function (code, fhirResourceType) {};
-
-  /**
-   * Returns the FHIR codeable concept that is associated with this rule. Only codes
-   * that are preferred for export are included.
-   * 
-   * @return The codeable concept that is associated with the rule for which the
-   *         script is executed. If no code set is attached to the rule, null is
-   *         returned.
-   */
-  CodeUtils.prototype.getRuleCodeableConcept = function () {};
-
-  return CodeUtils;
+  return OrganizationUnit;
 }());
-var codeUtils = new CodeUtils();
+
+/**
+ * Utilities to handle DHIS2 to FHIR transformations of FHIR observations.
+ */
+var ObservationUtils = (function ()
+{
+  function ObservationUtils()
+  {
+  }
+
+  /**
+   * Returns the observation status for the specified code.
+   * 
+   * @param code The code for which a observation status should be returned.
+   * @return The observation status for the specified code.
+   */
+  ObservationUtils.prototype.getObservationStatus = function (code) {};
+
+  return ObservationUtils;
+}());
+var observationUtils = new ObservationUtils();
 
 /**
  * Program instance (aka enrollment). If enrollment is not new and will be
@@ -833,77 +480,228 @@ var Enrollment = (function ()
 var enrollment = new Enrollment();
 
 /**
- * Utilities to handle DHIS2 to FHIR transformations of FHIR observations.
+ * Utilities to handle DHIS2 to FHIR transformations of date time value.
  */
-var ObservationUtils = (function ()
+var DateTimeUtils = (function ()
 {
-  function ObservationUtils()
+  function DateTimeUtils()
   {
   }
 
   /**
-   * Returns the observation status for the specified code.
+   * Returns a date/time element for the specified date/time value.
    * 
-   * @param code The code for which a observation status should be returned.
-   * @return The observation status for the specified code.
+   * @param dateTime The date/time value that should be converted.
+   * @return Returns if the specified date/time value as date/time element.
    */
-  ObservationUtils.prototype.getObservationStatus = function (code) {};
+  DateTimeUtils.prototype.getDateTimeElement = function (dateTime) {};
 
-  return ObservationUtils;
+  /**
+   * Returns a date/time element for the specified date/time value with day
+   * precision.
+   * 
+   * @param dateTime The date/time value that should be converted.
+   * @return Returns if the specified date/time value as date/time element with day
+   *         precision.
+   */
+  DateTimeUtils.prototype.getDayDateTimeElement = function (dateTime) {};
+
+  /**
+   * Returns a date/time element for the specified date/time value when it has at
+   * least day precision. A date/time element value may have only year or month
+   * precision.
+   * 
+   * @param dateTime The date/time value for which the evaluation should be performed.
+   * @return Returns if the specified date/time value as date/time element or null
+   *         when it has not at least day precision.
+   */
+  DateTimeUtils.prototype.getPreciseDateElement = function (dateTime) {};
+
+  return DateTimeUtils;
 }());
-var observationUtils = new ObservationUtils();
+var dateTimeUtils = new DateTimeUtils();
 
 /**
- * Utilities to handle DHIS2 to FHIR transformations of FHIR identifiers.
+ * Utilities for GEO information handling.
  */
-var IdentifierUtils = (function ()
+var GeoUtils = (function ()
 {
-  function IdentifierUtils()
+  function GeoUtils()
   {
   }
 
   /**
-   * Adds or updated the identifier with the specified system URI on the specified
-   * FHIR resource. An error occurs if the specified FHIR resource does not support
-   * identifiers.
+   * Creates the location position from the specified coordinates (latitude and
+   * longitude).
    * 
-   * @param resource The FHIR resource on which the identifier should be set or updated.
-   * @param system   The system URI of the identifier that should be set or updated.
-   * @param value    The identifier value itself that should be set or updated (in
-   *                 context of the system URI).
+   * @param coordinates The coordinates (must be a single point as location) that should
+   *                    be set as GEO location extension in the address.
+   * @return Returns the coordinates as location position with latitude and longitude
+   *         or null if the coordinates do not specify a position.
    */
-  IdentifierUtils.prototype.addOrUpdateIdentifier = function (resource, system, value) {};
+  GeoUtils.prototype.createLocationPosition = function (coordinates) {};
 
-  return IdentifierUtils;
+  /**
+   * Returns if the specified string representation of coordinates is a location.
+   * 
+   * @param coordinates The coordinate string representation that should be checked.
+   * @return If the specified coordinates represent the string representation of a
+   *         location.
+   */
+  GeoUtils.prototype.isLocation = function (coordinates) {};
+
+  /**
+   * Returns the location from the FHIR element address (FHIR extension
+   * http://hl7.org/fhir/StructureDefinition/geolocation).
+   * 
+   * @param element     The FHIR element address from which the location should be
+   *                    returned.
+   * @param coordinates The coordinates (must be a single point as location) that should
+   *                    be set as GEO location extension in the address.
+   */
+  GeoUtils.prototype.updateAddress = function (element, coordinates) {};
+
+  return GeoUtils;
 }());
-var identifierUtils = new IdentifierUtils();
+var geoUtils = new GeoUtils();
 
 /**
- * Organization unit.
+ * The context of the current transformation.
  */
-var OrganizationUnit = (function ()
+var DhisContext = (function ()
 {
-  function OrganizationUnit()
+  function DhisContext()
   {
     /**
-     * Returns the date and time when the resource has been updated the last time or
-     * null if this is a new resource.
+     * Returns the DHIS request (type DhisRequest) that causes the current
+     * transformation execution.
      */
-    this.lastUpdated = null;
+    this.dhisRequest = null;
+
+    /**
+     * Returns the code of the FHIR client that is associated with the execution of the
+     * current transformation.
+     */
+    this.fhirClientCode = null;
+
+    /**
+     * Returns if the current transformation groups FHIR resources.
+     */
+    this.grouping = null;
+
+    /**
+     * Returns if the adapter should add an adapter specific identifier when creating
+     * or updating resources.
+     */
+    this.useAdapterIdentifier = null;
+
+    /**
+     * Returns the FHIR version of the processed FHIR resource as Java enumeration
+     * (e.g. DSTU3 as enum constant).
+     */
+    this.version = null;
 
   }
 
   /**
-   * Returns the date and time when the resource has been updated the last time or
-   * null if this is a new resource.
+   * Causes that the current transformation will fail with the specified message due
+   * to invalid data.
    * 
-   * @return Returns the date and time when the resource has been updated the last
-   *         time or null if this is a new resource.
+   * @param message The reason that specifies why the transformation data is invalid.
    */
-  OrganizationUnit.prototype.getLastUpdated = function () {};
+  DhisContext.prototype.fail = function (message) {};
 
-  return OrganizationUnit;
+  /**
+   * Returns the DHIS FHIR resource reference for the specified DHIS resource.
+   * Optionally the FHIR resource types can be limited to the specified FHIR resource
+   * types.
+   * 
+   * @param dhisResource      The DHIS resource for which a FHIR resource reference
+   *                          should be returned.
+   * @param fhirResourceTypes Zero or more FHIR resource types of the returned reference.
+   *                          If no resource type is specified any FHIR resource type may
+   *                          be returned in the reference.
+   * @return Returns the DHIS FHIR resource reference for the DHIS resource or null
+   *         if no matching rule can be found.
+   */
+  DhisContext.prototype.getDhisFhirResourceReference = function (dhisResource, fhirResourceTypes) {};
+
+  /**
+   * Returns the DHIS FHIR resource references for the specified DHIS resource.
+   * Optionally the FHIR resource types can be limited to the specified FHIR resource
+   * types.
+   * 
+   * @param dhisResource      The DHIS resource for which a FHIR resource reference
+   *                          should be returned.
+   * @param fhirResourceTypes Zero or more FHIR resource types of the returned reference.
+   *                          If no resource type is specified any FHIR resource type may
+   *                          be returned in the reference.
+   * @return Returns the DHIS FHIR resource references for the DHIS resource or an
+   *         empty list if no matching rule can be found.
+   */
+  DhisContext.prototype.getDhisFhirResourceReferences = function (dhisResource, fhirResourceTypes) {};
+
+  /**
+   * Returns the DHIS request (type DhisRequest) that causes the current
+   * transformation execution.
+   * 
+   * @return Returns the DHIS request (type DhisRequest) that causes the current
+   *         transformation execution.
+   */
+  DhisContext.prototype.getDhisRequest = function () {};
+
+  /**
+   * Returns the code of the FHIR client that is associated with the execution of the
+   * current transformation.
+   * 
+   * @return Returns the code of the FHIR client that is associated with the
+   *         execution of the current transformation.
+   */
+  DhisContext.prototype.getFhirClientCode = function () {};
+
+  /**
+   * Returns the FHIR version of the processed FHIR resource as Java enumeration
+   * (e.g. DSTU3 as enum constant).
+   * 
+   * @return Returns the FHIR version of the processed FHIR resource as Java
+   *         enumeration (e.g. DSTU3 as enum constant).
+   */
+  DhisContext.prototype.getVersion = function () {};
+
+  /**
+   * Returns if the current transformation groups FHIR resources.
+   * 
+   * @return Returns if the current transformation groups FHIR resources.
+   */
+  DhisContext.prototype.isGrouping = function () {};
+
+  /**
+   * Returns if the adapter should add an adapter specific identifier when creating
+   * or updating resources.
+   * 
+   * @return Returns if the adapter should add an adapter specific identifier when
+   *         creating or updating resources.
+   */
+  DhisContext.prototype.isUseAdapterIdentifier = function () {};
+
+  /**
+   * Causes that the current transformation will fail due to the specified missing
+   * resource. It will be tried to create the missing resource.
+   * 
+   * @param dhisResourceId The DHIS resource ID that is missing.
+   */
+  DhisContext.prototype.missingDhisResource = function (dhisResourceId) {};
+
+  /**
+   * Returns the current timestamp as date/time.
+   * 
+   * @return The current timestamp as date/time.
+   */
+  DhisContext.prototype.now = function () {};
+
+  return DhisContext;
 }());
+var context = new DhisContext();
 
 /**
  * Program stage instance (aka event). If event is not new and will be modified, it
@@ -966,6 +764,14 @@ var Event = (function ()
     this.trackedEntityInstance = null;
 
   }
+
+  /**
+   * Returns the value of a data element as a big decimal value.
+   * 
+   * @param dataElementReference The reference object to the data element of the event.
+   * @return 
+   */
+  Event.prototype.getBigDecimalValue = function (dataElementReference) {};
 
   /**
    * Returns the value of a data element as a boolean value.
@@ -1179,46 +985,197 @@ var Event = (function ()
 var event = new Event();
 
 /**
- * Point geometry with a longitude and latitude.
+ * Utilities to handle DHIS2 to FHIR transformations of vital signs.
  */
-var Location = (function ()
+var VitalSignUtils = (function ()
 {
-  function Location()
+  function VitalSignUtils()
+  {
+  }
+
+  return VitalSignUtils;
+}());
+var vitalSignUtils = new VitalSignUtils();
+
+/**
+ * Utilities to handle DHIS2 to FHIR transformations of human names.
+ */
+var HumanNameUtils = (function ()
+{
+  function HumanNameUtils()
+  {
+  }
+
+  /**
+   * Updates the given name of the human name with the components if the specified
+   * first name (separated by space).
+   * 
+   * @param humanName The FHIR human name on which the given name should be updated.
+   * @param firstName All first names separated by space characters.
+   */
+  HumanNameUtils.prototype.updateGiven = function (humanName, firstName) {};
+
+  return HumanNameUtils;
+}());
+var humanNameUtils = new HumanNameUtils();
+
+/**
+ * The current DHIS 2 request (created or updated resource) that caused the
+ * execution of the transformation.
+ */
+var DhisRequest = (function ()
+{
+  function DhisRequest()
   {
     /**
-     * Returns the latitude of the point geometry.
+     * Returns if complete transformation should be performed. Otherwise just the
+     * resource specific data will be transformed.
      */
-    this.latitude = null;
+    this.completeTransformation = null;
 
     /**
-     * Returns the longitude of the point geometry.
+     * Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a remote FHIR
+     * system.
      */
-    this.longitude = null;
+    this.dhisFhirId = null;
+
+    /**
+     * Returns if the resulting FHIR resource should contain to other resources.
+     */
+    this.includeReferences = null;
+
+    /**
+     * Returns the timestamp when the processed DHIS 2 resource has been updated the
+     * last time.
+     */
+    this.lastUpdated = null;
+
+    /**
+     * Returns the processed DHIS 2 resource type as Java enumeration (e.g.
+     * TRACKED_ENTITY as enum constant).
+     */
+    this.resourceType = null;
 
   }
 
   /**
-   * @param o 
-   * @return 
+   * Returns the timestamp when the processed DHIS 2 resource has been updated the
+   * last time.
+   * 
+   * @return Returns the timestamp when the processed DHIS 2 resource has been
+   *         updated the last time.
    */
-  Location.prototype.equals = function (o) {};
+  DhisRequest.prototype.getLastUpdated = function () {};
 
   /**
-   * Returns the latitude of the point geometry.
+   * Returns the processed DHIS 2 resource type as Java enumeration (e.g.
+   * TRACKED_ENTITY as enum constant).
    * 
-   * @return Returns the latitude of the point geometry.
+   * @return Returns the processed DHIS 2 resource type as Java enumeration (e.g.
+   *         TRACKED_ENTITY as enum constant).
    */
-  Location.prototype.getLatitude = function () {};
+  DhisRequest.prototype.getResourceType = function () {};
 
   /**
-   * Returns the longitude of the point geometry.
+   * Returns if complete transformation should be performed. Otherwise just the
+   * resource specific data will be transformed.
    * 
-   * @return Returns the longitude of the point geometry.
+   * @return Returns if complete transformation should be performed. Otherwise just
+   *         the resource specific data will be transformed.
    */
-  Location.prototype.getLongitude = function () {};
+  DhisRequest.prototype.isCompleteTransformation = function () {};
 
-  return Location;
+  /**
+   * Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a remote FHIR
+   * system.
+   * 
+   * @return Returns if the request uses DHIS FHIR IDs instead of FHIR IDs of a
+   *         remote FHIR system.
+   */
+  DhisRequest.prototype.isDhisFhirId = function () {};
+
+  /**
+   * Returns if the resulting FHIR resource should contain to other resources.
+   * 
+   * @return Returns if the resulting FHIR resource should contain to other
+   *         resources.
+   */
+  DhisRequest.prototype.isIncludeReferences = function () {};
+
+  return DhisRequest;
 }());
+
+/**
+ * Utilities to handle DHIS2 to FHIR transformations for codes (either code
+ * mappings or converting to codes from FHIR codeable concepts and identifiers).
+ */
+var CodeUtils = (function ()
+{
+  function CodeUtils()
+  {
+    /**
+     * Returns the FHIR codeable concept that is associated with this rule. Only codes
+     * that are preferred for export are included.
+     */
+    this.ruleCodeableConcept = null;
+
+  }
+
+  /**
+   * Returns the mapped code (field code or if available field mappedCode of adapter
+   * resource code) for the specified FHIR resource type dependent code. As system
+   * URI the value associated with the FHIR resource type of the FHIR client system
+   * (adapter resource fhirClientSystems) of the current transformation context is
+   * used.
+   * 
+   * @param mappedCode       The code in context of mapped code for the system URI for
+   *                         the specified FHIR resource type.
+   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
+   *                         underscores) from which the associated system URI should be
+   *                         taken.
+   * @return The associated code that belongs to the specified mapped code.
+   */
+  CodeUtils.prototype.getByMappedCode = function (mappedCode, fhirResourceType) {};
+
+  /**
+   * Returns the specified code without the code prefix that has been defined for the
+   * specified resource type of the currently used FHIR client.
+   * 
+   * @param code             The code with our without a prefix that should be returned
+   *                         without a code prefix.
+   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
+   *                         underscores) from which the associated system URI should be
+   *                         taken.
+   * @return The code without the code prefix that has been defined for the resource
+   *         type.
+   */
+  CodeUtils.prototype.getCodeWithoutPrefix = function (code, fhirResourceType) {};
+
+  /**
+   * Returns the codeable concept for the specified mapped code out of the specified
+   * code set.
+   * 
+   * @param codeSetCode        The code of the code set to which the mapped code and the
+   *                           codeable concept must belong to.
+   * @param mappedValueSetCode The mapped value set code for which the codeable concept
+   *                           should be returned.
+   * @return The resulting codeable concept.
+   */
+  CodeUtils.prototype.getMappedValueSetCode = function (codeSetCode, mappedValueSetCode) {};
+
+  /**
+   * Returns the FHIR codeable concept that is associated with this rule. Only codes
+   * that are preferred for export are included.
+   * 
+   * @return The codeable concept that is associated with the rule for which the
+   *         script is executed. If no code set is attached to the rule, null is
+   *         returned.
+   */
+  CodeUtils.prototype.getRuleCodeableConcept = function () {};
+
+  return CodeUtils;
+}());
+var codeUtils = new CodeUtils();
 
 /**
  * Tracked entity instance. If tracked entity instance is not new and will be
@@ -1436,4 +1393,67 @@ var DataElementUtils = (function ()
   return DataElementUtils;
 }());
 var dataElementUtils = new DataElementUtils();
+
+/**
+ * Contains the combination of system URI and code.
+ */
+var SystemCodeValue = (function ()
+{
+  function SystemCodeValue()
+  {
+    /**
+     * Returns the code.
+     */
+    this.code = null;
+
+    /**
+     * Returns the display name that is not available in all contexts.
+     */
+    this.displayName = null;
+
+    /**
+     * Returns the system URI.
+     */
+    this.system = null;
+
+  }
+
+  /**
+   * @param o 
+   * @return 
+   */
+  SystemCodeValue.prototype.equals = function (o) {};
+
+  /**
+   * Returns the code.
+   * 
+   * @return Returns the code.
+   */
+  SystemCodeValue.prototype.getCode = function () {};
+
+  /**
+   * Returns the display name that is not available in all contexts.
+   * 
+   * @return Returns the display name that is not available in all contexts.
+   */
+  SystemCodeValue.prototype.getDisplayName = function () {};
+
+  /**
+   * Returns the system URI.
+   * 
+   * @return Returns the system URI.
+   */
+  SystemCodeValue.prototype.getSystem = function () {};
+
+  /**
+   * Returns the string representation of system URI and code. The string
+   * representation contains the system URI and the code separated by a pipe
+   * character (as used by FHIR searches).
+   * 
+   * @return 
+   */
+  SystemCodeValue.prototype.toString = function () {};
+
+  return SystemCodeValue;
+}());
 ```
