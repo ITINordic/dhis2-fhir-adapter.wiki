@@ -1,5 +1,5 @@
 # Overview
-OpenMRS can be connected to the Adapter as a FHIR client directly. On this page you can find the steps that are required to establish the connection.
+OpenMRS can be connected to the Adapter as a FHIR client directly. On this page you can find the steps that are required to establish the connection. **This approach may not be suitable for environments with a high load or may require additional hardware in such a case for processing the data.**
 
 # Setup of DHIS2 FHIR Adapter
 The DHIS2 FHIR Adapter receives a request from OpenMRS that indicates that a FHIR resource should be synchronized. This request causes that the DHIS2 FHIR Adapter retrieves the corresponding FHIR resource from OpenMRS and queues it for synchronization. It may be required to enrich (e.g. managing organization of Patient) the DHIS2 resource that is retrieved from OpenMRS.
