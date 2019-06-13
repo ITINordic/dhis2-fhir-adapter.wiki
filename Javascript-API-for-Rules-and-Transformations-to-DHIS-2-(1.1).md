@@ -29,6 +29,180 @@ The JavaScript library for rules and transformations from FHIR to DHIS 2 can be 
  */
 
 /**
+ * Utilities to handle FHIR to DHIS2 transformations of human names.
+ */
+var HumanNameUtils = (function ()
+{
+  function HumanNameUtils()
+  {
+  }
+
+  /**
+   * Return the first single given name from the specified FHIR human name.
+   * 
+   * @param humanName The human name from which the first given name should be extracted.
+   * @return The extracted first given name.
+   */
+  HumanNameUtils.prototype.getFirstGiven = function (humanName) {};
+
+  /**
+   * Extracts the name of the list of names that seems to be the most appropriate
+   * name.
+   * 
+   * @param names The list of names from which one name should be extracted.
+   * @return The extracted primary name.
+   */
+  HumanNameUtils.prototype.getPrimaryName = function (names) {};
+
+  /**
+   * Return the second single given name from the specified FHIR human name.
+   * 
+   * @param humanName The human name from which the second given name should be
+   *                  extracted.
+   * @return The extracted second given name.
+   */
+  HumanNameUtils.prototype.getSecondGiven = function (humanName) {};
+
+  /**
+   * Return a single given name from the specified FHIR human name. If the human name
+   * contains multiple given names these are separated by space characters.
+   * 
+   * @param humanName The human name from which the single given name should be
+   *                  extracted.
+   * @return The extracted single given name.
+   */
+  HumanNameUtils.prototype.getSingleGiven = function (humanName) {};
+
+  return HumanNameUtils;
+}());
+var humanNameUtils = new HumanNameUtils();
+
+/**
+ * Point geometry with a longitude and latitude.
+ */
+var Location = (function ()
+{
+  function Location()
+  {
+    /**
+     * Returns the latitude of the point geometry.
+     */
+    this.latitude = null;
+
+    /**
+     * Returns the longitude of the point geometry.
+     */
+    this.longitude = null;
+
+  }
+
+  /**
+   * @param o 
+   * @return 
+   */
+  Location.prototype.equals = function (o) {};
+
+  /**
+   * Returns the latitude of the point geometry.
+   * 
+   * @return Returns the latitude of the point geometry.
+   */
+  Location.prototype.getLatitude = function () {};
+
+  /**
+   * Returns the longitude of the point geometry.
+   * 
+   * @return Returns the longitude of the point geometry.
+   */
+  Location.prototype.getLongitude = function () {};
+
+  return Location;
+}());
+
+/**
+ * Utilities to handle FHIR to DHIS2 transformations of FHIR resources.
+ */
+var FhirResourceUtils = (function ()
+{
+  function FhirResourceUtils()
+  {
+  }
+
+  /**
+   * Creates the FHIR resource (HAPI FHIR) with the specified resource type name.
+   * 
+   * @param resourceType The FHIR resource type name of the resource to be created (e.g.
+   *                     Patient).
+   * @return The created FHIR resource.
+   */
+  FhirResourceUtils.prototype.createResource = function (resourceType) {};
+
+  /**
+   * Returns the adapter reference by ID, code or name for the specified FHIR
+   * reference (if this can be resolved).
+   * 
+   * @param reference    The FHIR reference for which the adapter reference should be
+   *                     returned.
+   * @param resourceType The FHIR resource type of the resource.
+   * @return The adapter reference for the specified reference or null if it cannot
+   *         be resolved.
+   */
+  FhirResourceUtils.prototype.getAdapterReference = function (reference, resourceType) {};
+
+  /**
+   * Returns the identified FHIR reference for the specified resource type for the
+   * specified FHIR reference. The identified FHIR reference contains sufficient
+   * information to lookup the resource in the current context but may not include
+   * more information.
+   * 
+   * @param reference    The FHIR reference for which the identified should be returned.
+   * @param resourceType The FHIR resource type of the resource.
+   * @return The identified FHIR resource for the specified reference.
+   */
+  FhirResourceUtils.prototype.getIdentifiedReference = function (reference, resourceType) {};
+
+  /**
+   * Returns the identified FHIR resource with the specified resource type for the
+   * specified FHIR reference. The identified FHIR resource contains sufficient
+   * information to lookup the resource in the current context but may not include
+   * more information.
+   * 
+   * @param reference    The FHIR reference for which the resource should be returned.
+   * @param resourceType The FHIR resource type of the resource.
+   * @return The identified FHIR resource for the specified reference.
+   */
+  FhirResourceUtils.prototype.getIdentifiedResource = function (reference, resourceType) {};
+
+  /**
+   * Returns the adapter reference by ID, code or name for the specified FHIR
+   * reference (if this can be resolved).
+   * 
+   * @param resource     The FHIR resource for which the adapter reference should be
+   *                     returned.
+   * @param resourceType The FHIR resource type of the resource.
+   * @return The adapter reference for the specified reference or null if it cannot
+   *         be resolved.
+   */
+  FhirResourceUtils.prototype.getResourceAdapterReference = function (resource, resourceType) {};
+
+  /**
+   * Resolves the enumeration value for a specific property path of an object.
+   * 
+   * @param object        The object that has the enumeration property at the specified
+   *                      property path.
+   * @param propertyPath  The property path on the specified object that contains the
+   *                      enum property.
+   * @param enumValueName The name of the enumeration value for which the enumeration
+   *                      value should be resolved.
+   * @return The resolved enumeration value.
+   */
+  FhirResourceUtils.prototype.resolveEnumValue = function (object, propertyPath, enumValueName) {};
+
+  return FhirResourceUtils;
+}());
+var fhirResourceUtils = new FhirResourceUtils();
+
+/**
  * Reference to an entry that is stored on DHIS2 (by ID, unique name or unique
  * code).
  */
@@ -80,115 +254,521 @@ var Reference = (function ()
 }());
 
 /**
- * Contains the combination of system URI and code.
+ * Utilities to handle FHIR to DHIS2 transformations for codes (either code
+ * mappings or extracting of codes from FHIR codeable concepts).
  */
-var SystemCodeValue = (function ()
+var CodeUtils = (function ()
 {
-  function SystemCodeValue()
+  function CodeUtils()
+  {
+  }
+
+  /**
+   * Returns if the specified codeable concept contains any combination of the
+   * specified list of system code values (type SystemCodeValue).
+   * 
+   * @param codeableConcept  The codeable concept that should be checked.
+   * @param systemCodeValues List of system code values that should be used for the check
+   *                         (type SystemCodeValue).
+   * @return Returns if any system code value is included.
+   */
+  CodeUtils.prototype.containsAnyCode = function (codeableConcept, systemCodeValues) {};
+
+  /**
+   * Returns if the specified codeable concept contains any combination of the
+   * specified system URI and the specified code.
+   * 
+   * @param codeableConcept The codeable concept that should be checked.
+   * @param system          The system URI that must be included in combination with the
+   *                        specified code.
+   * @param code            The code that must be included in combination with the
+   *                        specified system URI.
+   * @return Returns if the code is included.
+   */
+  CodeUtils.prototype.containsCode = function (codeableConcept, system, code) {};
+
+  /**
+   * Returns if the specified FHIR codeable concept contains any enabled mapping for
+   * the specified mapping codes defined for the adapter.
+   * 
+   * @param codeableConcept The codeable concept that should be checked.
+   * @param mappingCodes    Array of mapping codes that have been defined for the adapter
+   *                        (field code of adapter resource codes).
+   * @return Returns if the mapping code is included.
+   */
+  CodeUtils.prototype.containsMappingCode = function (codeableConcept, mappingCodes) {};
+
+  /**
+   * Returns the code that is included in the specified codeable concept for the
+   * specified system URI.
+   * 
+   * @param codeableConcept The codeable concept from which the code should be extracted.
+   * @param system          The system URI to which the returned code must be assigned
+   *                        to.
+   * @return Returns the corresponding code.
+   */
+  CodeUtils.prototype.getCode = function (codeableConcept, system) {};
+
+  /**
+   * Returns the mapped code (field code or if available field mappedCode of adapter
+   * resource code) for the specified FHIR resource type dependent code. As system
+   * URI the value associated with the FHIR resource type of the FHIR client system
+   * (adapter resource fhirClientSystems) of the current transformation context is
+   * used.
+   * 
+   * @param code             The code in context of the system URI for the specified FHIR
+   *                         resource type.
+   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
+   *                         underscores) from which the associated system URI should be
+   *                         taken.
+   * @return The associated mapped code.
+   */
+  CodeUtils.prototype.getMappedCode = function (code, fhirResourceType) {};
+
+  /**
+   * Returns the mapped value set code for the specified codeable concept.
+   * 
+   * @param codeSetCode     The code of the code set to which the codeable concept must
+   *                        belong to.
+   * @param codeableConcept The codeable concept to which the code is mapped.
+   * @return The associated mapped code (may be null).
+   */
+  CodeUtils.prototype.getMappedValueSetCode = function (codeSetCode, codeableConcept) {};
+
+  /**
+   * Extracts all system code values (type SystemCodeValue) for the codes that
+   * identify the purpose of the specified FHIR resource (e.g. observation or vaccine
+   * codes).
+   * 
+   * @param resource The FHIR resource from which the codes should be returned.
+   * @return Returns a list of system code values (type SystemCodeValue).
+   */
+  CodeUtils.prototype.getResourceCodes = function (resource) {};
+
+  /**
+   * Returns all system code values that are included in the specified FHIR codeable
+   * concept.
+   * 
+   * @param codeableConcept The FHIR codeable concept from which the system code values
+   *                        should be extracted.
+   * @return Returns a list that contains all corresponding system codes values (type
+   *         SystemCodeValue).
+   */
+  CodeUtils.prototype.getSystemCodeValues = function (codeableConcept) {};
+
+  /**
+   * Returns a map where the key is each specified mapping code and the value is a
+   * list of system code values (type SystemCodeValue). The mapping codes are
+   * included in field code of adapter resource codes. All specified mapping codes
+   * are returned (even if there is no corresponding system code value available).
+   * 
+   * @param mappingCodes The mapping codes for which the system code values should be
+   *                     returned.
+   * @return Returns a map where the key is each specified mapping code and the value
+   *         is a list of system code values (type SystemCodeValue).
+   */
+  CodeUtils.prototype.getSystemCodeValuesByMappingCodes = function (mappingCodes) {};
+
+  return CodeUtils;
+}());
+var codeUtils = new CodeUtils();
+
+/**
+ * Utilities for GEO information handling.
+ */
+var GeoUtils = (function ()
+{
+  function GeoUtils()
+  {
+  }
+
+  /**
+   * Creates a location object (type Location) from the specified longitude and
+   * latitude.
+   * 
+   * @param longitude The longitude of the GEO point.
+   * @param latitude  The latitude of the GEO point.
+   * @return The created location object.
+   */
+  GeoUtils.prototype.create = function (longitude, latitude) {};
+
+  /**
+   * Returns the location from the FHIR element address (FHIR extension
+   * http://hl7.org/fhir/StructureDefinition/geolocation).
+   * 
+   * @param element The FHIR element address from which the location should be returned.
+   * @return The location (type Location) that is included in the specified element
+   *         or null if no location is included.
+   */
+  GeoUtils.prototype.getLocation = function (element) {};
+
+  /**
+   * Returns if the specified string representation of coordinates is a location.
+   * 
+   * @param coordinates The coordinate string representation that should be checked.
+   * @return If the specified coordinates represent the string representation of a
+   *         location.
+   */
+  GeoUtils.prototype.isLocation = function (coordinates) {};
+
+  return GeoUtils;
+}());
+var geoUtils = new GeoUtils();
+
+/**
+ * Organization unit.
+ */
+var OrganizationUnit = (function ()
+{
+  function OrganizationUnit()
   {
     /**
-     * Returns the code.
+     * Returns the date and time when the resource has been updated the last time or
+     * null if this is a new resource.
      */
-    this.code = null;
-
-    /**
-     * Returns the display name that is not available in all contexts.
-     */
-    this.displayName = null;
-
-    /**
-     * Returns the system URI.
-     */
-    this.system = null;
+    this.lastUpdated = null;
 
   }
 
   /**
-   * @param o 
-   * @return 
-   */
-  SystemCodeValue.prototype.equals = function (o) {};
-
-  /**
-   * Returns the code.
+   * Returns the date and time when the resource has been updated the last time or
+   * null if this is a new resource.
    * 
-   * @return Returns the code.
+   * @return Returns the date and time when the resource has been updated the last
+   *         time or null if this is a new resource.
    */
-  SystemCodeValue.prototype.getCode = function () {};
+  OrganizationUnit.prototype.getLastUpdated = function () {};
 
-  /**
-   * Returns the display name that is not available in all contexts.
-   * 
-   * @return Returns the display name that is not available in all contexts.
-   */
-  SystemCodeValue.prototype.getDisplayName = function () {};
-
-  /**
-   * Returns the system URI.
-   * 
-   * @return Returns the system URI.
-   */
-  SystemCodeValue.prototype.getSystem = function () {};
-
-  /**
-   * Returns the string representation of system URI and code. The string
-   * representation contains the system URI and the code separated by a pipe
-   * character (as used by FHIR searches).
-   * 
-   * @return 
-   */
-  SystemCodeValue.prototype.toString = function () {};
-
-  return SystemCodeValue;
+  return OrganizationUnit;
 }());
 
 /**
- * Utilities to handle FHIR to DHIS2 transformations for FHIR contact points.
+ * Utilities for date and time handling.
  */
-var ContactPointUtils = (function ()
+var DateTimeUtils = (function ()
 {
-  function ContactPointUtils()
+  function DateTimeUtils()
   {
   }
 
   /**
-   * Returns the phone number contact point from the specified list of contact
-   * points. If there are multiple contact points that include a phone number then it
-   * is tried to find the most appropriate contact point.
+   * Returns the age relative to the current date/time in the specified unit.
    * 
-   * @param contactPoints List of FHIR contact points from which a phone contact point
-   *                      should be extracted.
-   * @return An included phone number.
+   * @param dateTime The date/time value for which the age should be calculated.
+   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
+   * @return The age in the specified unit.
    */
-  ContactPointUtils.prototype.getPhoneContactPointValue = function (contactPoints) {};
+  DateTimeUtils.prototype.getAge = function (dateTime, dateUnit) {};
 
-  return ContactPointUtils;
+  /**
+   * Returns a date/time value for the specified date/time element value when it has
+   * at least day precision. A date/time element value may have only year or month
+   * precision.
+   * 
+   * @param dateTime The date/time element value for which the evaluation should be
+   *                 performed.
+   * @return Returns if the specified date/time element as date/time value or null
+   *         when it has not at least day precision.
+   */
+  DateTimeUtils.prototype.getPreciseDate = function (dateTime) {};
+
+  /**
+   * Returns a date/time value for the specified date/time element value when it has
+   * at least day precision and is in the past. A date/time element value may have
+   * only year or month precision.
+   * 
+   * @param dateTime The date/time element value for which the evaluation should be
+   *                 performed.
+   * @return Returns if the specified date/time element as date/time value or null
+   *         when it has not at least day precision or is in the future.
+   */
+  DateTimeUtils.prototype.getPrecisePastDate = function (dateTime) {};
+
+  /**
+   * Returns if the specified date/time element value has at least day precision. A
+   * date/time element value may have only year or month precision.
+   * 
+   * @param dateTime The date/time element value for which the evaluation should be
+   *                 performed.
+   * @return Returns if the specified date/time element has at least day precision.
+   */
+  DateTimeUtils.prototype.hasDayPrecision = function (dateTime) {};
+
+  /**
+   * Returns if the age relative to the current date/time in the specified unit is
+   * older than the specified amount.
+   * 
+   * @param dateTime The date/time value for which the age up to the current date/time
+   *                 value should be calculated.
+   * @param amount   The minimum age (exclusive).
+   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
+   * @return If the age is greater than the specified amount.
+   */
+  DateTimeUtils.prototype.isOlderThan = function (dateTime, amount, dateUnit) {};
+
+  /**
+   * Returns if the specified FHIR period is valid now. It is regarded as being
+   * valid, if the end has not yet been reached. The begin date/time will not be
+   * checked.
+   * 
+   * @param period The FHIR period for which it should be checked if the current
+   *               date/time is included.
+   * @return Returns if the current date/time is included in the specified period.
+   *         Returns true if the specified period is null.
+   */
+  DateTimeUtils.prototype.isValidNow = function (period) {};
+
+  /**
+   * Returns if the age relative to the current date/time in the specified unit is
+   * younger than the specified amount.
+   * 
+   * @param dateTime The date/time value for which the age up to the current date/time
+   *                 value should be calculated.
+   * @param amount   The maximum age (exclusive).
+   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
+   * @return If the age is less than the specified amount.
+   */
+  DateTimeUtils.prototype.isYoungerThan = function (dateTime, amount, dateUnit) {};
+
+  return DateTimeUtils;
 }());
-var contactPointUtils = new ContactPointUtils();
+var dateTimeUtils = new DateTimeUtils();
 
 /**
- * Utilities for program stage handling.
+ * Utilities for handling FHIR observations.
  */
-var ProgramStageUtils = (function ()
+var ObservationUtils = (function ()
 {
-  function ProgramStageUtils()
+  function ObservationUtils()
   {
+    /**
+     * Returns the name of the observation FHIR resource.
+     */
+    this.resourceName = null;
+
   }
 
   /**
-   * Returns if the specified events contain an event with the specified event date
-   * (day precision is used).
+   * Returns the backbone element with the specified system URI and code from the
+   * specified FHIR observation resource.
    * 
-   * @param events The events that should be checked.
-   * @param date   The date that should be checked.
-   * @return Returns if the specified events contain an event with the specified
-   *         event date.
+   * @param backboneElements The list of backbone elements from the FHIR observation
+   *                         resource.
+   * @param system           The system URI for which the backbone element should be
+   *                         returned.
+   * @param code             The code (in combination with the system URI) for which the
+   *                         backbone element should be returned.
+   * @return The matching back bone element.
    */
-  ProgramStageUtils.prototype.containsEventDay = function (events, date) {};
+  ObservationUtils.prototype.getBackboneElement = function (backboneElements, system, code) {};
 
-  return ProgramStageUtils;
+  /**
+   * Returns the composite type with the codes that are included in the FHIR
+   * observation resource.
+   * 
+   * @param resource The FHIR observation resource from which the codes should be
+   *                 returned.
+   * @return The composite type with the codes.
+   */
+  ObservationUtils.prototype.getCodes = function (resource) {};
+
+  /**
+   * Returns combined string value component text of the specified FHIR observation
+   * resource.
+   * 
+   * @param resource The FHIR observation resource from which the component text should
+   *                 be returned.
+   * @return The combined string value component text.
+   */
+  ObservationUtils.prototype.getComponentText = function (resource) {};
+
+  /**
+   * Returns the name of the observation FHIR resource.
+   * 
+   * @return The name of the observation FHIR resource.
+   */
+  ObservationUtils.prototype.getResourceName = function () {};
+
+  /**
+   * Returns the latest FHIR observation resource (based on last updated timestamp of
+   * resource) that match the specified criteria. The specified mapped codes are
+   * evaluated in the specified order. Even if a found FHIR observation resource is
+   * older than another found resource, the order of the specified mapped codes is
+   * evaluated first. If the older resource matches the first mapped code and the
+   * latest resource matches the second mapped code, then the older resource is
+   * taken.
+   * 
+   * @param referencedResourceParameter The FHIR resource search parameter that contains
+   *                                    the referenced resource (e.g. subject).
+   * @param referencedResourceType      The FHIR resource type of the referenced resource
+   *                                    (e.g. Patient).
+   * @param referencedResourceId        The FHIR resource ID (ID element) of the
+   *                                    reference resource.
+   * @param mappedCodes                 The maximum latest FHIR observations with the
+   *                                    specified criteria that are checked for the
+   *                                    specified order of the mapped codes.
+   * @param maxCount                    The mapped codes (non-system dependent codes) on
+   *                                    which observations are filtered.
+   * @param filter                      Optional further filter argument pairs (variable
+   *                                    arguments). The first value is the filtered
+   *                                    parameter and the second is the value.
+   * @return The latest FHIR resource that matches the specified criteria and the
+   *         order of the mapped codes.
+   */
+  ObservationUtils.prototype.queryLatestPrioritizedByMappedCodes = function (referencedResourceParameter, referencedResourceType, referencedResourceId, mappedCodes, maxCount, filter) {};
+
+  return ObservationUtils;
 }());
-var programStageUtils = new ProgramStageUtils();
+var observationUtils = new ObservationUtils();
+
+/**
+ * Program instance (aka enrollment). If enrollment is not new and will be
+ * modified, it will be persisted.
+ */
+var Enrollment = (function ()
+{
+  function Enrollment()
+  {
+    /**
+     * Returns the coordinates (normally longitude and latitude) of the enrollment.
+     */
+    this.coordinate = null;
+
+    /**
+     * Returns the date and time when the enrollment took place.
+     */
+    this.enrollmentDate = null;
+
+    /**
+     * Returns the ID of the event on DHIS2. Return null if the instance is new.
+     */
+    this.id = null;
+
+    /**
+     * Returns the date and time when the incident took place.
+     */
+    this.incidentDate = null;
+
+    /**
+     * Returns the date and time when the resource has been updated the last time or
+     * null if this is a new resource.
+     */
+    this.lastUpdated = null;
+
+    /**
+     * Returns if the event is new ans has not yet been saved on DHIS2.
+     */
+    this.newResource = null;
+
+    /**
+     * Returns the ID of the organisation unit on DHIS2 where this event has been
+     * registered.
+     */
+    this.organizationUnitId = null;
+
+    /**
+     * Returns the tracked entity instance to which this event belongs to.
+     */
+    this.trackedEntityInstance = null;
+
+  }
+
+  /**
+   * Returns the coordinates (normally longitude and latitude) of the enrollment.
+   * 
+   * @return Returns the coordinates (normally longitude and latitude) of the
+   *         enrollment.
+   */
+  Enrollment.prototype.getCoordinate = function () {};
+
+  /**
+   * Returns the date and time when the enrollment took place.
+   * 
+   * @return Returns the date and time when the enrollment took place.
+   */
+  Enrollment.prototype.getEnrollmentDate = function () {};
+
+  /**
+   * Returns the ID of the event on DHIS2. Return null if the instance is new.
+   * 
+   * @return Returns the ID of the event on DHIS2. Return null if the instance is
+   *         new.
+   */
+  Enrollment.prototype.getId = function () {};
+
+  /**
+   * Returns the date and time when the incident took place.
+   * 
+   * @return Returns the date and time when the incident took place.
+   */
+  Enrollment.prototype.getIncidentDate = function () {};
+
+  /**
+   * Returns the date and time when the resource has been updated the last time or
+   * null if this is a new resource.
+   * 
+   * @return Returns the date and time when the resource has been updated the last
+   *         time or null if this is a new resource.
+   */
+  Enrollment.prototype.getLastUpdated = function () {};
+
+  /**
+   * Returns the ID of the organisation unit on DHIS2 where this event has been
+   * registered.
+   * 
+   * @return Returns the ID of the organisation unit on DHIS2 where this event has
+   *         been registered.
+   */
+  Enrollment.prototype.getOrganizationUnitId = function () {};
+
+  /**
+   * Returns the tracked entity instance to which this event belongs to.
+   * 
+   * @return Returns the tracked entity instance to which this event belongs to.
+   */
+  Enrollment.prototype.getTrackedEntityInstance = function () {};
+
+  /**
+   * Returns if the event is new ans has not yet been saved on DHIS2.
+   * 
+   * @return Returns if the event is new ans has not yet been saved on DHIS2.
+   */
+  Enrollment.prototype.isNewResource = function () {};
+
+  /**
+   * Sets the coordinates of the enrollment. This might be a string representation of
+   * the coordinates or a location object.
+   * 
+   * @param coordinate The coordinates as string representation, location object or null.
+   * @return Returns true each time (at end of script return of true can be avoided).
+   */
+  Enrollment.prototype.setCoordinate = function (coordinate) {};
+
+  /**
+   * Sets the date and time when the enrollment took place.
+   * 
+   * @param enrollmentDate The date and time when the enrollment took place.
+   * @return Returns if the event specified enrollment date was non-null.
+   */
+  Enrollment.prototype.setEnrollmentDate = function (enrollmentDate) {};
+
+  /**
+   * Sets the date and time when the incident took place.
+   * 
+   * @param incidentDate The date and time when the incident took place.
+   * @return Returns if the event specified incident date was non-null.
+   */
+  Enrollment.prototype.setIncidentDate = function (incidentDate) {};
+
+  /**
+   * Validates the content of the enrollment and throws an exception if the content
+   * is invalid.
+   */
+  Enrollment.prototype.validate = function () {};
+
+  return Enrollment;
+}());
+var enrollment = new Enrollment();
 
 /**
  * The current FHIR request that caused the execution of the transformation.
@@ -365,96 +945,57 @@ var FhirRequest = (function ()
 }());
 
 /**
- * Utilities for date and time handling.
+ * Utilities for handling FHIR immunizations.
  */
-var DateTimeUtils = (function ()
+var ImmunizationUtils = (function ()
 {
-  function DateTimeUtils()
+  function ImmunizationUtils()
   {
   }
 
   /**
-   * Returns the age relative to the current date/time in the specified unit.
+   * Returns the maximum dose sequence from the specified FHIR immunization resource.
    * 
-   * @param dateTime The date/time value for which the age should be calculated.
-   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
-   * @return The age in the specified unit.
+   * @param immunization The FHIR immunization resource from which the maximum included
+   *                     dose sequence should be returned.
+   * @return Maximum dose sequence (0 if no dose sequence is included).
    */
-  DateTimeUtils.prototype.getAge = function (dateTime, dateUnit) {};
+  ImmunizationUtils.prototype.getMaxDoseSequence = function (immunization) {};
 
-  /**
-   * Returns a date/time value for the specified date/time element value when it has
-   * at least day precision. A date/time element value may have only year or month
-   * precision.
-   * 
-   * @param dateTime The date/time element value for which the evaluation should be
-   *                 performed.
-   * @return Returns if the specified date/time element as date/time value or null
-   *         when it has not at least day precision.
-   */
-  DateTimeUtils.prototype.getPreciseDate = function (dateTime) {};
-
-  /**
-   * Returns a date/time value for the specified date/time element value when it has
-   * at least day precision and is in the past. A date/time element value may have
-   * only year or month precision.
-   * 
-   * @param dateTime The date/time element value for which the evaluation should be
-   *                 performed.
-   * @return Returns if the specified date/time element as date/time value or null
-   *         when it has not at least day precision or is in the future.
-   */
-  DateTimeUtils.prototype.getPrecisePastDate = function (dateTime) {};
-
-  /**
-   * Returns if the specified date/time element value has at least day precision. A
-   * date/time element value may have only year or month precision.
-   * 
-   * @param dateTime The date/time element value for which the evaluation should be
-   *                 performed.
-   * @return Returns if the specified date/time element has at least day precision.
-   */
-  DateTimeUtils.prototype.hasDayPrecision = function (dateTime) {};
-
-  /**
-   * Returns if the age relative to the current date/time in the specified unit is
-   * older than the specified amount.
-   * 
-   * @param dateTime The date/time value for which the age up to the current date/time
-   *                 value should be calculated.
-   * @param amount   The minimum age (exclusive).
-   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
-   * @return If the age is greater than the specified amount.
-   */
-  DateTimeUtils.prototype.isOlderThan = function (dateTime, amount, dateUnit) {};
-
-  /**
-   * Returns if the specified FHIR period is valid now. It is regarded as being
-   * valid, if the end has not yet been reached. The begin date/time will not be
-   * checked.
-   * 
-   * @param period The FHIR period for which it should be checked if the current
-   *               date/time is included.
-   * @return Returns if the current date/time is included in the specified period.
-   *         Returns true if the specified period is null.
-   */
-  DateTimeUtils.prototype.isValidNow = function (period) {};
-
-  /**
-   * Returns if the age relative to the current date/time in the specified unit is
-   * younger than the specified amount.
-   * 
-   * @param dateTime The date/time value for which the age up to the current date/time
-   *                 value should be calculated.
-   * @param amount   The maximum age (exclusive).
-   * @param dateUnit The unit of the returned age (YEARS, MONTHS, DAYS).
-   * @return If the age is less than the specified amount.
-   */
-  DateTimeUtils.prototype.isYoungerThan = function (dateTime, amount, dateUnit) {};
-
-  return DateTimeUtils;
+  return ImmunizationUtils;
 }());
-var dateTimeUtils = new DateTimeUtils();
+var immunizationUtils = new ImmunizationUtils();
+
+/**
+ * Utilities to resolveRule FHIR Reference to FHIR Resources when handling FHIR to
+ * DHIS2 transformations.
+ */
+var ReferenceUtils = (function ()
+{
+  function ReferenceUtils()
+  {
+  }
+
+  /**
+   * Returns the FHIR resource with the specified resource type for the specified
+   * FHIR reference.
+   * 
+   * @param reference    The FHIR reference for which the resource should be returned.
+   * @param resourceType The FHIR resource type of the resource (upper case with under
+   *                     scores, e.g. RELATED_PERSON). If this is not specified the
+   *                     resource type must be included in the reference. If this is
+   *                     specified and the resource type is also included in the
+   *                     reference, then both must match.
+   * @param refreshed    Specifies if the latest version of the resource should be
+   *                     returned. If this is set to false, a cached version may be
+   *                     returned.
+   * @return The FHIR resource for the specified reference.
+   */
+  ReferenceUtils.prototype.getResource = function (reference, resourceType, refreshed) {};
+
+  return ReferenceUtils;
+}());
+var referenceUtils = new ReferenceUtils();
 
 /**
  * Utilities to handle FHIR to DHIS2 transformations of FHIR locations.
@@ -499,38 +1040,6 @@ var LocationUtils = (function ()
   return LocationUtils;
 }());
 var locationUtils = new LocationUtils();
-
-/**
- * Utilities to handle FHIR to DHIS2 transformations of human names.
- */
-var HumanNameUtils = (function ()
-{
-  function HumanNameUtils()
-  {
-  }
-
-  /**
-   * Extracts the name of the list of names that seems to be the most appropriate
-   * name.
-   * 
-   * @param names The list of names from which one name should be extracted.
-   * @return The extracted primary name.
-   */
-  HumanNameUtils.prototype.getPrimaryName = function (names) {};
-
-  /**
-   * Return a single given name from the specified FHIR human name. If the human name
-   * contains multiple given names these are separated by space characters.
-   * 
-   * @param humanName The human name from which the single given name should be
-   *                  extracted.
-   * @return The extracted single given name.
-   */
-  HumanNameUtils.prototype.getSingleGiven = function (humanName) {};
-
-  return HumanNameUtils;
-}());
-var humanNameUtils = new HumanNameUtils();
 
 /**
  * Utilities to handle FHIR to DHIS2 transformations of FHIR identifiers.
@@ -607,180 +1116,6 @@ var FhirClientUtils = (function ()
 var fhirClientUtils = new FhirClientUtils();
 
 /**
- * Utilities for handling vital sign observations.
- */
-var VitalSignUtils = (function ()
-{
-  function VitalSignUtils()
-  {
-  }
-
-  /**
-   * Returns the height with the specified height unit from the specified composite
-   * value of a FHIR observation.
-   * 
-   * @param value      The composite value that includes the height.
-   * @param heightUnit The height unit in which the height should be returned.
-   * @param round      Specifies if the returned value should be rounded.
-   * @return Returns the included height with the specified height unit.
-   */
-  VitalSignUtils.prototype.getHeight = function (value, heightUnit, round) {};
-
-  /**
-   * Returns the weight with the specified weight unit from the specified composite
-   * value of a FHIR observation.
-   * 
-   * @param value      The composite value that includes the weight.
-   * @param weightUnit The weight unit in which the weight should be returned.
-   * @param round      Specifies if the returned value should be rounded.
-   * @return Returns the included weight with the specified weight unit.
-   */
-  VitalSignUtils.prototype.getWeight = function (value, weightUnit, round) {};
-
-  return VitalSignUtils;
-}());
-var vitalSignUtils = new VitalSignUtils();
-
-/**
- * The context of the current transformation.
- */
-var FhirContext = (function ()
-{
-  function FhirContext()
-  {
-    /**
-     * Returns the FHIR request (type FhirRequest) that causes the current
-     * transformation execution.
-     */
-    this.fhirRequest = null;
-
-  }
-
-  /**
-   * Returns a reference to a DHIS2 entry (type Reference).
-   * 
-   * @param value         The value of the reference (the ID, unique code or unique name
-   *                      of the DHIS2 entry).
-   * @param referenceType The reference type (ID, CODE, NAME).
-   * @return The created reference.
-   */
-  FhirContext.prototype.createReference = function (value, referenceType) {};
-
-  /**
-   * Extracts the DHIS2 ID from a FHIR ID element. In order to extract the DHIS2 ID
-   * the FHIR request must use DHIS2 FHIR IDs.
-   * 
-   * @param idElement The ID element from which the DHIS2 ID should be extracted.
-   * @return The DHIS2 ID of the corresponding DHIS2 resource.
-   */
-  FhirContext.prototype.extractDhisId = function (idElement) {};
-
-  /**
-   * Causes that the current transformation will fail with the specified message due
-   * to invalid data.
-   * 
-   * @param message The reason that specifies why the transformation data is invalid.
-   */
-  FhirContext.prototype.fail = function (message) {};
-
-  /**
-   * Returns the FHIR request (type FhirRequest) that causes the current
-   * transformation execution.
-   * 
-   * @return Returns the FHIR request (type FhirRequest) that causes the current
-   *         transformation execution.
-   */
-  FhirContext.prototype.getFhirRequest = function () {};
-
-  /**
-   * Returns the current timestamp as date/time.
-   * 
-   * @return The current timestamp as date/time.
-   */
-  FhirContext.prototype.now = function () {};
-
-  return FhirContext;
-}());
-var context = new FhirContext();
-
-/**
- * Utilities for GEO information handling.
- */
-var GeoUtils = (function ()
-{
-  function GeoUtils()
-  {
-  }
-
-  /**
-   * Creates a location object (type Location) from the specified longitude and
-   * latitude.
-   * 
-   * @param longitude The longitude of the GEO point.
-   * @param latitude  The latitude of the GEO point.
-   * @return The created location object.
-   */
-  GeoUtils.prototype.create = function (longitude, latitude) {};
-
-  /**
-   * Returns the location from the FHIR element address (FHIR extension
-   * http://hl7.org/fhir/StructureDefinition/geolocation).
-   * 
-   * @param element The FHIR element address from which the location should be returned.
-   * @return The location (type Location) that is included in the specified element
-   *         or null if no location is included.
-   */
-  GeoUtils.prototype.getLocation = function (element) {};
-
-  /**
-   * Returns if the specified string representation of coordinates is a location.
-   * 
-   * @param coordinates The coordinate string representation that should be checked.
-   * @return If the specified coordinates represent the string representation of a
-   *         location.
-   */
-  GeoUtils.prototype.isLocation = function (coordinates) {};
-
-  return GeoUtils;
-}());
-var geoUtils = new GeoUtils();
-
-/**
- * Utilities to handle FHIR to DHIS2 transformations of FHIR resources.
- */
-var FhirResourceUtils = (function ()
-{
-  function FhirResourceUtils()
-  {
-  }
-
-  /**
-   * Creates the FHIR resource (HAPI FHIR) with the specified resource type name.
-   * 
-   * @param resourceType The FHIR resource type name of the resource to be created (e.g.
-   *                     Patient).
-   * @return The created FHIR resource.
-   */
-  FhirResourceUtils.prototype.createResource = function (resourceType) {};
-
-  /**
-   * Resolves the enumeration value for a specific property path of an object.
-   * 
-   * @param object        The object that has the enumeration property at the specified
-   *                      property path.
-   * @param propertyPath  The property path on the specified object that contains the
-   *                      enum property.
-   * @param enumValueName The name of the enumeration value for which the enumeration
-   *                      value should be resolved.
-   * @return The resolved enumeration value.
-   */
-  FhirResourceUtils.prototype.resolveEnumValue = function (object, propertyPath, enumValueName) {};
-
-  return FhirResourceUtils;
-}());
-var fhirResourceUtils = new FhirResourceUtils();
-
-/**
  * Utilities to handle FHIR to DHIS2 transformations of addresses.
  */
 var AddressUtils = (function ()
@@ -822,498 +1157,28 @@ var AddressUtils = (function ()
 var addressUtils = new AddressUtils();
 
 /**
- * Utilities to handle FHIR to DHIS2 transformations for codes (either code
- * mappings or extracting of codes from FHIR codeable concepts).
+ * Utilities to handle FHIR to DHIS2 transformations for FHIR contact points.
  */
-var CodeUtils = (function ()
+var ContactPointUtils = (function ()
 {
-  function CodeUtils()
+  function ContactPointUtils()
   {
   }
 
   /**
-   * Returns if the specified codeable concept contains any combination of the
-   * specified list of system code values (type SystemCodeValue).
+   * Returns the phone number contact point from the specified list of contact
+   * points. If there are multiple contact points that include a phone number then it
+   * is tried to find the most appropriate contact point.
    * 
-   * @param codeableConcept  The codeable concept that should be checked.
-   * @param systemCodeValues List of system code values that should be used for the check
-   *                         (type SystemCodeValue).
-   * @return Returns if any system code value is included.
+   * @param contactPoints List of FHIR contact points from which a phone contact point
+   *                      should be extracted.
+   * @return An included phone number.
    */
-  CodeUtils.prototype.containsAnyCode = function (codeableConcept, systemCodeValues) {};
+  ContactPointUtils.prototype.getPhoneContactPointValue = function (contactPoints) {};
 
-  /**
-   * Returns if the specified codeable concept contains any combination of the
-   * specified system URI and the specified code.
-   * 
-   * @param codeableConcept The codeable concept that should be checked.
-   * @param system          The system URI that must be included in combination with the
-   *                        specified code.
-   * @param code            The code that must be included in combination with the
-   *                        specified system URI.
-   * @return Returns if the code is included.
-   */
-  CodeUtils.prototype.containsCode = function (codeableConcept, system, code) {};
-
-  /**
-   * Returns if the specified FHIR codeable concept contains any enabled mapping for
-   * the specified mapping codes defined for the adapter.
-   * 
-   * @param codeableConcept The codeable concept that should be checked.
-   * @param mappingCodes    Array of mapping codes that have been defined for the adapter
-   *                        (field code of adapter resource codes).
-   * @return Returns if the mapping code is included.
-   */
-  CodeUtils.prototype.containsMappingCode = function (codeableConcept, mappingCodes) {};
-
-  /**
-   * Returns the code that is included in the specified codeable concept for the
-   * specified system URI.
-   * 
-   * @param codeableConcept The codeable concept from which the code should be extracted.
-   * @param system          The system URI to which the returned code must be assigned
-   *                        to.
-   * @return Returns the corresponding code.
-   */
-  CodeUtils.prototype.getCode = function (codeableConcept, system) {};
-
-  /**
-   * Returns the mapped code (field code or if available field mappedCode of adapter
-   * resource code) for the specified FHIR resource type dependent code. As system
-   * URI the value associated with the FHIR resource type of the FHIR client system
-   * (adapter resource fhirClientSystems) of the current transformation context is
-   * used.
-   * 
-   * @param code             The code in context of the system URI for the specified FHIR
-   *                         resource type.
-   * @param fhirResourceType The FHIR resource type (upper case letters, separated by
-   *                         underscores) from which the associated system URI should be
-   *                         taken.
-   * @return The associated mapped code.
-   */
-  CodeUtils.prototype.getMappedCode = function (code, fhirResourceType) {};
-
-  /**
-   * Extracts all system code values (type SystemCodeValue) for the codes that
-   * identify the purpose of the specified FHIR resource (e.g. observation or vaccine
-   * codes).
-   * 
-   * @param resource The FHIR resource from which the codes should be returned.
-   * @return Returns a list of system code values (type SystemCodeValue).
-   */
-  CodeUtils.prototype.getResourceCodes = function (resource) {};
-
-  /**
-   * Returns all system code values that are included in the specified FHIR codeable
-   * concept.
-   * 
-   * @param codeableConcept The FHIR codeable concept from which the system code values
-   *                        should be extracted.
-   * @return Returns a list that contains all corresponding system codes values (type
-   *         SystemCodeValue).
-   */
-  CodeUtils.prototype.getSystemCodeValues = function (codeableConcept) {};
-
-  /**
-   * Returns a map where the key is each specified mapping code and the value is a
-   * list of system code values (type SystemCodeValue). The mapping codes are
-   * included in field code of adapter resource codes. All specified mapping codes
-   * are returned (even if there is no corresponding system code value available).
-   * 
-   * @param mappingCodes The mapping codes for which the system code values should be
-   *                     returned.
-   * @return Returns a map where the key is each specified mapping code and the value
-   *         is a list of system code values (type SystemCodeValue).
-   */
-  CodeUtils.prototype.getSystemCodeValuesByMappingCodes = function (mappingCodes) {};
-
-  return CodeUtils;
+  return ContactPointUtils;
 }());
-var codeUtils = new CodeUtils();
-
-/**
- * Program instance (aka enrollment). If enrollment is not new and will be
- * modified, it will be persisted.
- */
-var Enrollment = (function ()
-{
-  function Enrollment()
-  {
-    /**
-     * Returns the coordinates (normally longitude and latitude) of the enrollment.
-     */
-    this.coordinate = null;
-
-    /**
-     * Returns the date and time when the enrollment took place.
-     */
-    this.enrollmentDate = null;
-
-    /**
-     * Returns the ID of the event on DHIS2. Return null if the instance is new.
-     */
-    this.id = null;
-
-    /**
-     * Returns the date and time when the incident took place.
-     */
-    this.incidentDate = null;
-
-    /**
-     * Returns the date and time when the resource has been updated the last time or
-     * null if this is a new resource.
-     */
-    this.lastUpdated = null;
-
-    /**
-     * Returns if the event is new ans has not yet been saved on DHIS2.
-     */
-    this.newResource = null;
-
-    /**
-     * Returns the ID of the organisation unit on DHIS2 where this event has been
-     * registered.
-     */
-    this.organizationUnitId = null;
-
-    /**
-     * Returns the tracked entity instance to which this event belongs to.
-     */
-    this.trackedEntityInstance = null;
-
-  }
-
-  /**
-   * Returns the coordinates (normally longitude and latitude) of the enrollment.
-   * 
-   * @return Returns the coordinates (normally longitude and latitude) of the
-   *         enrollment.
-   */
-  Enrollment.prototype.getCoordinate = function () {};
-
-  /**
-   * Returns the date and time when the enrollment took place.
-   * 
-   * @return Returns the date and time when the enrollment took place.
-   */
-  Enrollment.prototype.getEnrollmentDate = function () {};
-
-  /**
-   * Returns the ID of the event on DHIS2. Return null if the instance is new.
-   * 
-   * @return Returns the ID of the event on DHIS2. Return null if the instance is
-   *         new.
-   */
-  Enrollment.prototype.getId = function () {};
-
-  /**
-   * Returns the date and time when the incident took place.
-   * 
-   * @return Returns the date and time when the incident took place.
-   */
-  Enrollment.prototype.getIncidentDate = function () {};
-
-  /**
-   * Returns the date and time when the resource has been updated the last time or
-   * null if this is a new resource.
-   * 
-   * @return Returns the date and time when the resource has been updated the last
-   *         time or null if this is a new resource.
-   */
-  Enrollment.prototype.getLastUpdated = function () {};
-
-  /**
-   * Returns the ID of the organisation unit on DHIS2 where this event has been
-   * registered.
-   * 
-   * @return Returns the ID of the organisation unit on DHIS2 where this event has
-   *         been registered.
-   */
-  Enrollment.prototype.getOrganizationUnitId = function () {};
-
-  /**
-   * Returns the tracked entity instance to which this event belongs to.
-   * 
-   * @return Returns the tracked entity instance to which this event belongs to.
-   */
-  Enrollment.prototype.getTrackedEntityInstance = function () {};
-
-  /**
-   * Returns if the event is new ans has not yet been saved on DHIS2.
-   * 
-   * @return Returns if the event is new ans has not yet been saved on DHIS2.
-   */
-  Enrollment.prototype.isNewResource = function () {};
-
-  /**
-   * Sets the coordinates of the enrollment. This might be a string representation of
-   * the coordinates or a location object.
-   * 
-   * @param coordinate The coordinates as string representation, location object or null.
-   * @return Returns true each time (at end of script return of true can be avoided).
-   */
-  Enrollment.prototype.setCoordinate = function (coordinate) {};
-
-  /**
-   * Sets the date and time when the enrollment took place.
-   * 
-   * @param enrollmentDate The date and time when the enrollment took place.
-   * @return Returns if the event specified enrollment date was non-null.
-   */
-  Enrollment.prototype.setEnrollmentDate = function (enrollmentDate) {};
-
-  /**
-   * Sets the date and time when the incident took place.
-   * 
-   * @param incidentDate The date and time when the incident took place.
-   * @return Returns if the event specified incident date was non-null.
-   */
-  Enrollment.prototype.setIncidentDate = function (incidentDate) {};
-
-  /**
-   * Validates the content of the enrollment and throws an exception if the content
-   * is invalid.
-   */
-  Enrollment.prototype.validate = function () {};
-
-  return Enrollment;
-}());
-var enrollment = new Enrollment();
-
-/**
- * Utilities for handling FHIR immunizations.
- */
-var ImmunizationUtils = (function ()
-{
-  function ImmunizationUtils()
-  {
-  }
-
-  /**
-   * Returns the maximum dose sequence from the specified FHIR immunization resource.
-   * 
-   * @param immunization The FHIR immunization resource from which the maximum included
-   *                     dose sequence should be returned.
-   * @return Maximum dose sequence (0 if no dose sequence is included).
-   */
-  ImmunizationUtils.prototype.getMaxDoseSequence = function (immunization) {};
-
-  return ImmunizationUtils;
-}());
-var immunizationUtils = new ImmunizationUtils();
-
-/**
- * Utilities for handling FHIR observations.
- */
-var ObservationUtils = (function ()
-{
-  function ObservationUtils()
-  {
-    /**
-     * Returns the name of the observation FHIR resource.
-     */
-    this.resourceName = null;
-
-  }
-
-  /**
-   * Returns the backbone element with the specified system URI and code from the
-   * specified FHIR observation resource.
-   * 
-   * @param backboneElements The list of backbone elements from the FHIR observation
-   *                         resource.
-   * @param system           The system URI for which the backbone element should be
-   *                         returned.
-   * @param code             The code (in combination with the system URI) for which the
-   *                         backbone element should be returned.
-   * @return The matching back bone element.
-   */
-  ObservationUtils.prototype.getBackboneElement = function (backboneElements, system, code) {};
-
-  /**
-   * Returns the composite type with the codes that are included in the FHIR
-   * observation resource.
-   * 
-   * @param resource The FHIR observation resource from which the codes should be
-   *                 returned.
-   * @return The composite type with the codes.
-   */
-  ObservationUtils.prototype.getCodes = function (resource) {};
-
-  /**
-   * Returns combined string value component text of the specified FHIR observation
-   * resource.
-   * 
-   * @param resource The FHIR observation resource from which the component text should
-   *                 be returned.
-   * @return The combined string value component text.
-   */
-  ObservationUtils.prototype.getComponentText = function (resource) {};
-
-  /**
-   * Returns the name of the observation FHIR resource.
-   * 
-   * @return The name of the observation FHIR resource.
-   */
-  ObservationUtils.prototype.getResourceName = function () {};
-
-  /**
-   * Returns the latest FHIR observation resource (based on last updated timestamp of
-   * resource) that match the specified criteria. The specified mapped codes are
-   * evaluated in the specified order. Even if a found FHIR observation resource is
-   * older than another found resource, the order of the specified mapped codes is
-   * evaluated first. If the older resource matches the first mapped code and the
-   * latest resource matches the second mapped code, then the older resource is
-   * taken.
-   * 
-   * @param referencedResourceParameter The FHIR resource search parameter that contains
-   *                                    the referenced resource (e.g. subject).
-   * @param referencedResourceType      The FHIR resource type of the referenced resource
-   *                                    (e.g. Patient).
-   * @param referencedResourceId        The FHIR resource ID (ID element) of the
-   *                                    reference resource.
-   * @param mappedCodes                 The maximum latest FHIR observations with the
-   *                                    specified criteria that are checked for the
-   *                                    specified order of the mapped codes.
-   * @param maxCount                    The mapped codes (non-system dependent codes) on
-   *                                    which observations are filtered.
-   * @param filter                      Optional further filter argument pairs (variable
-   *                                    arguments). The first value is the filtered
-   *                                    parameter and the second is the value.
-   * @return The latest FHIR resource that matches the specified criteria and the
-   *         order of the mapped codes.
-   */
-  ObservationUtils.prototype.queryLatestPrioritizedByMappedCodes = function (referencedResourceParameter, referencedResourceType, referencedResourceId, mappedCodes, maxCount, filter) {};
-
-  return ObservationUtils;
-}());
-var observationUtils = new ObservationUtils();
-
-/**
- * Utilities to handle FHIR to DHIS2 transformations of FHIR organizations.
- */
-var OrganizationUtils = (function ()
-{
-  function OrganizationUtils()
-  {
-  }
-
-  /**
-   * Checks if the specified DHIS2 organization unit code exists on DHIS2.
-   * 
-   * @param code The DHIS2 organization unit code that should be checked.
-   * @return If the specified DHIS2 organization unit code exists.
-   */
-  OrganizationUtils.prototype.exists = function (code) {};
-
-  /**
-   * Checks if the specified DHIS2 organization unit code exists on DHIS2 with the
-   * code prefix that is defined for organizations of the FHIR client of the current
-   * transformation context.
-   * 
-   * @param code The DHIS2 organization unit code (without prefix) that should be
-   *             checked.
-   * @return The DHIS2 organization unit code (includin prefix, as it exists on
-   *         DHIS2) or null if it does not exist.
-   */
-  OrganizationUtils.prototype.existsWithPrefix = function (code) {};
-
-  /**
-   * Return a list with all FHIR organizations from the specified organization
-   * reference until the root FHIR organization. The first list item is the
-   * organization resource that is referenced by the specified reference.
-   * 
-   * @param childReference The reference to a FHIR organization resource for which all
-   *                       parents should be returned (including the specified child).
-   * @return List of FHIR resources in the hierarchy up to the root organization.
-   */
-  OrganizationUtils.prototype.findHierarchy = function (childReference) {};
-
-  return OrganizationUtils;
-}());
-var organizationUtils = new OrganizationUtils();
-
-/**
- * Organization unit.
- */
-var OrganizationUnit = (function ()
-{
-  function OrganizationUnit()
-  {
-    /**
-     * Returns the date and time when the resource has been updated the last time or
-     * null if this is a new resource.
-     */
-    this.lastUpdated = null;
-
-  }
-
-  /**
-   * Returns the date and time when the resource has been updated the last time or
-   * null if this is a new resource.
-   * 
-   * @return Returns the date and time when the resource has been updated the last
-   *         time or null if this is a new resource.
-   */
-  OrganizationUnit.prototype.getLastUpdated = function () {};
-
-  return OrganizationUnit;
-}());
-
-/**
- * Utilities to handle FHIR to DHIS2 transformations of FHIR patients.
- */
-var PatientUtils = (function ()
-{
-  function PatientUtils()
-  {
-  }
-
-  /**
-   * Returns the FHIR address that contains the birth place. The FHIR extension
-   * http://hl7.org/fhir/StructureDefinition/birthPlace is used to extract the
-   * address.
-   * 
-   * @param patient The patient resource from which the birth place address should be
-   *                extracted.
-   * @return The extracted birth place address.
-   */
-  PatientUtils.prototype.getBirthPlaceAddress = function (patient) {};
-
-  return PatientUtils;
-}());
-var patientUtils = new PatientUtils();
-
-/**
- * Utilities to resolveRule FHIR Reference to FHIR Resources when handling FHIR to
- * DHIS2 transformations.
- */
-var ReferenceUtils = (function ()
-{
-  function ReferenceUtils()
-  {
-  }
-
-  /**
-   * Returns the FHIR resource with the specified resource type for the specified
-   * FHIR reference.
-   * 
-   * @param reference    The FHIR reference for which the resource should be returned.
-   * @param resourceType The FHIR resource type of the resource (upper case with under
-   *                     scores, e.g. RELATED_PERSON). If this is not specified the
-   *                     resource type must be included in the reference. If this is
-   *                     specified and the resource type is also included in the
-   *                     reference, then both must match.
-   * @param refreshed    Specifies if the latest version of the resource should be
-   *                     returned. If this is set to false, a cached version may be
-   *                     returned.
-   * @return The FHIR resource for the specified reference.
-   */
-  ReferenceUtils.prototype.getResource = function (reference, resourceType, refreshed) {};
-
-  return ReferenceUtils;
-}());
-var referenceUtils = new ReferenceUtils();
+var contactPointUtils = new ContactPointUtils();
 
 /**
  * Program stage instance (aka event). If event is not new and will be modified, it
@@ -1376,6 +1241,14 @@ var Event = (function ()
     this.trackedEntityInstance = null;
 
   }
+
+  /**
+   * Returns the value of a data element as a big decimal value.
+   * 
+   * @param dataElementReference The reference object to the data element of the event.
+   * @return 
+   */
+  Event.prototype.getBigDecimalValue = function (dataElementReference) {};
 
   /**
    * Returns the value of a data element as a boolean value.
@@ -1589,46 +1462,193 @@ var Event = (function ()
 var event = new Event();
 
 /**
- * Point geometry with a longitude and latitude.
+ * Utilities to handle FHIR to DHIS2 transformations of FHIR patients.
  */
-var Location = (function ()
+var PatientUtils = (function ()
 {
-  function Location()
+  function PatientUtils()
+  {
+  }
+
+  /**
+   * Returns the FHIR address that contains the birth place. The FHIR extension
+   * http://hl7.org/fhir/StructureDefinition/birthPlace is used to extract the
+   * address.
+   * 
+   * @param patient The patient resource from which the birth place address should be
+   *                extracted.
+   * @return The extracted birth place address.
+   */
+  PatientUtils.prototype.getBirthPlaceAddress = function (patient) {};
+
+  return PatientUtils;
+}());
+var patientUtils = new PatientUtils();
+
+/**
+ * Utilities to handle FHIR to DHIS2 transformations of FHIR organizations.
+ */
+var OrganizationUtils = (function ()
+{
+  function OrganizationUtils()
+  {
+  }
+
+  /**
+   * Checks if the specified DHIS2 organization unit code exists on DHIS2.
+   * 
+   * @param code The DHIS2 organization unit code that should be checked.
+   * @return If the specified DHIS2 organization unit code exists.
+   */
+  OrganizationUtils.prototype.exists = function (code) {};
+
+  /**
+   * Checks if the specified DHIS2 organization unit code exists on DHIS2 with the
+   * code prefix that is defined for organizations of the FHIR client of the current
+   * transformation context.
+   * 
+   * @param code The DHIS2 organization unit code (without prefix) that should be
+   *             checked.
+   * @return The DHIS2 organization unit code (includin prefix, as it exists on
+   *         DHIS2) or null if it does not exist.
+   */
+  OrganizationUtils.prototype.existsWithPrefix = function (code) {};
+
+  /**
+   * Return a list with all FHIR organizations from the specified organization
+   * reference until the root FHIR organization. The first list item is the
+   * organization resource that is referenced by the specified reference.
+   * 
+   * @param childReference The reference to a FHIR organization resource for which all
+   *                       parents should be returned (including the specified child).
+   * @return List of FHIR resources in the hierarchy up to the root organization.
+   */
+  OrganizationUtils.prototype.findHierarchy = function (childReference) {};
+
+  return OrganizationUtils;
+}());
+var organizationUtils = new OrganizationUtils();
+
+/**
+ * Utilities for handling vital sign observations.
+ */
+var VitalSignUtils = (function ()
+{
+  function VitalSignUtils()
+  {
+  }
+
+  /**
+   * Returns the height with the specified height unit from the specified composite
+   * value of a FHIR observation.
+   * 
+   * @param value      The composite value that includes the height.
+   * @param heightUnit The height unit in which the height should be returned.
+   * @param round      Specifies if the returned value should be rounded.
+   * @return Returns the included height with the specified height unit.
+   */
+  VitalSignUtils.prototype.getHeight = function (value, heightUnit, round) {};
+
+  /**
+   * Returns the weight with the specified weight unit from the specified composite
+   * value of a FHIR observation.
+   * 
+   * @param value      The composite value that includes the weight.
+   * @param weightUnit The weight unit in which the weight should be returned.
+   * @param round      Specifies if the returned value should be rounded.
+   * @return Returns the included weight with the specified weight unit.
+   */
+  VitalSignUtils.prototype.getWeight = function (value, weightUnit, round) {};
+
+  return VitalSignUtils;
+}());
+var vitalSignUtils = new VitalSignUtils();
+
+/**
+ * The context of the current transformation.
+ */
+var FhirContext = (function ()
+{
+  function FhirContext()
   {
     /**
-     * Returns the latitude of the point geometry.
+     * Returns the FHIR request (type FhirRequest) that causes the current
+     * transformation execution.
      */
-    this.latitude = null;
-
-    /**
-     * Returns the longitude of the point geometry.
-     */
-    this.longitude = null;
+    this.fhirRequest = null;
 
   }
 
   /**
-   * @param o 
-   * @return 
+   * Returns a reference to a DHIS2 entry (type Reference).
+   * 
+   * @param value         The value of the reference (the ID, unique code or unique name
+   *                      of the DHIS2 entry).
+   * @param referenceType The reference type (ID, CODE, NAME).
+   * @return The created reference.
    */
-  Location.prototype.equals = function (o) {};
+  FhirContext.prototype.createReference = function (value, referenceType) {};
 
   /**
-   * Returns the latitude of the point geometry.
+   * Extracts the DHIS2 ID from a FHIR ID element. In order to extract the DHIS2 ID
+   * the FHIR request must use DHIS2 FHIR IDs.
    * 
-   * @return Returns the latitude of the point geometry.
+   * @param idElement The ID element from which the DHIS2 ID should be extracted.
+   * @return The DHIS2 ID of the corresponding DHIS2 resource.
    */
-  Location.prototype.getLatitude = function () {};
+  FhirContext.prototype.extractDhisId = function (idElement) {};
 
   /**
-   * Returns the longitude of the point geometry.
+   * Causes that the current transformation will fail with the specified message due
+   * to invalid data.
    * 
-   * @return Returns the longitude of the point geometry.
+   * @param message The reason that specifies why the transformation data is invalid.
    */
-  Location.prototype.getLongitude = function () {};
+  FhirContext.prototype.fail = function (message) {};
 
-  return Location;
+  /**
+   * Returns the FHIR request (type FhirRequest) that causes the current
+   * transformation execution.
+   * 
+   * @return Returns the FHIR request (type FhirRequest) that causes the current
+   *         transformation execution.
+   */
+  FhirContext.prototype.getFhirRequest = function () {};
+
+  /**
+   * Returns the current timestamp as date/time.
+   * 
+   * @return The current timestamp as date/time.
+   */
+  FhirContext.prototype.now = function () {};
+
+  return FhirContext;
 }());
+var context = new FhirContext();
+
+/**
+ * Utilities for program stage handling.
+ */
+var ProgramStageUtils = (function ()
+{
+  function ProgramStageUtils()
+  {
+  }
+
+  /**
+   * Returns if the specified events contain an event with the specified event date
+   * (day precision is used).
+   * 
+   * @param events The events that should be checked.
+   * @param date   The date that should be checked.
+   * @return Returns if the specified events contain an event with the specified
+   *         event date.
+   */
+  ProgramStageUtils.prototype.containsEventDay = function (events, date) {};
+
+  return ProgramStageUtils;
+}());
+var programStageUtils = new ProgramStageUtils();
 
 /**
  * Tracked entity instance. If tracked entity instance is not new and will be
@@ -1823,4 +1843,67 @@ var TrackedEntityInstance = (function ()
   return TrackedEntityInstance;
 }());
 var trackedEntityInstance = new TrackedEntityInstance();
+
+/**
+ * Contains the combination of system URI and code.
+ */
+var SystemCodeValue = (function ()
+{
+  function SystemCodeValue()
+  {
+    /**
+     * Returns the code.
+     */
+    this.code = null;
+
+    /**
+     * Returns the display name that is not available in all contexts.
+     */
+    this.displayName = null;
+
+    /**
+     * Returns the system URI.
+     */
+    this.system = null;
+
+  }
+
+  /**
+   * @param o 
+   * @return 
+   */
+  SystemCodeValue.prototype.equals = function (o) {};
+
+  /**
+   * Returns the code.
+   * 
+   * @return Returns the code.
+   */
+  SystemCodeValue.prototype.getCode = function () {};
+
+  /**
+   * Returns the display name that is not available in all contexts.
+   * 
+   * @return Returns the display name that is not available in all contexts.
+   */
+  SystemCodeValue.prototype.getDisplayName = function () {};
+
+  /**
+   * Returns the system URI.
+   * 
+   * @return Returns the system URI.
+   */
+  SystemCodeValue.prototype.getSystem = function () {};
+
+  /**
+   * Returns the string representation of system URI and code. The string
+   * representation contains the system URI and the code separated by a pipe
+   * character (as used by FHIR searches).
+   * 
+   * @return 
+   */
+  SystemCodeValue.prototype.toString = function () {};
+
+  return SystemCodeValue;
+}());
 ```
