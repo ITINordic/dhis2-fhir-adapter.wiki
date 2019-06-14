@@ -42,6 +42,7 @@
 - [Export Organizations and Locations to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Export-Organizations-and-Locations-to-FHIR-Server-(1.1))
 - [Export Patients to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Export-Patients-to-FHIR-Server-(1.1))
 - [Handle custom Tracked Entity Instance with no Attributes](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Handle-custom-Tracked-Entity-Instance-with-no-Attributes-(1.1))
+- [Mapping of Organizations](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Mapping-of-Organizations-(1.1))
 
 # Related Items
 - [Connecting OpenMRS to FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connecting-OpenMRS-(EMR)-to-a-FHIR-Server)
