@@ -31,6 +31,9 @@
 - [Javascript API for Rules and Transformations to DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-to-DHIS-2-(1.1))
 - [Javascript API for Rules and Transformations from DHIS 2](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Javascript-API-for-Rules-and-Transformations-from-DHIS-2-(1.1))
 
+## Profiles
+- [Tracker](https://github.com/dhis2/dhis2-fhir-adapter/wiki/DHIS2-FHIR-Tracker-Profiles-(1.1))
+
 ## Step by Step Guides
 - [Connect HAPI FHIR JPA Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-HAPI-FHIR-JPA-Server-(1.1))
 - [Connect Jembi HEARTH FHIR Server](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Connect-Jembi-HEARTH-FHIR-Server-(1.1))
