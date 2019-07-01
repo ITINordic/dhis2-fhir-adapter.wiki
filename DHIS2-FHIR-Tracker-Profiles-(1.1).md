@@ -29,7 +29,7 @@ The tracker program instance is mapped to the FHIR CarePlan resource. Additional
 ```
 
 # Tracker Program Stage Instance
-The tracker program stage instance is mapped to the FHIR QuestionnaireResponse resource. 
+The tracker program stage instance is mapped to the FHIR QuestionnaireResponse resource. At the moment for every program stage a program stage rule must be added. This will be simplified in a later phase so that there is one fall-back rule that can handle all program stages with default values. An example how to setup program stage rules can be found in the [Tracker Program with Vital Sign Wiki](https://github.com/dhis2/dhis2-fhir-adapter/wiki/Tracker-Program-with-Vital-Sign-(1.1)).
 
 ```xml
 <QuestionnaireResponse xmlns="http://hl7.org/fhir">
