@@ -2,4 +2,4 @@ The Adapter provides a **preliminary** tool for importing mappings from an Excel
 
 The import can be accessed on `http://localhost:8081/app/metadata-sheet`. A user that can modify codes and mappings must be used to authenticate.
 
-An example Excel Workbook for the Immunization Tracker Program is available [IMMUNISATION - FHIR Adapter Tracker Program Mapping](https://drive.google.com/open?id=1bGmnyd9r18W9o8YmGdn14DVe0ElVWEiRtQhs3yItGP4).
+An example Excel Workbook (**currently beta**) for the Immunization Tracker Program is available [IMMUNISATION - FHIR Adapter Tracker Program Mapping](https://drive.google.com/open?id=1bGmnyd9r18W9o8YmGdn14DVe0ElVWEiRtQhs3yItGP4).
